@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Verano en Flor · Florecer donde estamos</title>
+  <title>Verano en Flor · Zulay y Julio · 21 de febrero de 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --marfil-calido: #F7F3EB;
@@ -33,68 +33,118 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 24px 18px 48px;
-      background-image: 
-        radial-gradient(circle at 10% 10%, rgba(168, 179, 154, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 90% 85%, rgba(216, 178, 199, 0.18) 0%, transparent 45%);
+      padding: 22px 18px 44px;
+      position: relative;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 8% 6%, rgba(168, 179, 154, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 92% 14%, rgba(230, 182, 41, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 12% 88%, rgba(184, 167, 216, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(216, 178, 199, 0.18) 0%, transparent 45%);
+    }
+
+    /* Decoración floral en esquinas superiores */
+    .floral-corner {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.88;
+    }
+
+    .floral-top-left {
+      top: -6px;
+      left: -8px;
+      width: 118px;
+    }
+
+    .floral-top-right {
+      top: -6px;
+      right: -8px;
+      width: 118px;
+      transform: scaleX(-1);
     }
 
     .container {
       width: 100%;
       max-width: 440px;
       text-align: center;
+      position: relative;
+      z-index: 1;
     }
 
-    /* Detalle botánico superior */
-    .botanical-mark {
-      width: 54px;
-      height: 54px;
-      margin: 0 auto 12px;
+    /* Sello / Logo Zulay y Julio Boda PIL 2027 */
+    .logo-seal {
+      width: 142px;
+      height: 142px;
+      margin: 4px auto 14px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
+    .logo-seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
     h1 {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 500;
-      font-size: 2.35rem;
-      letter-spacing: 0.12em;
+      font-size: 2.3rem;
+      letter-spacing: 0.14em;
       line-height: 1.05;
       text-transform: uppercase;
       color: var(--verde-esmeralda);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .subtitle {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       color: var(--verde-esmeralda);
-      margin-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .wedding-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.08rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--verde-esmeralda);
+      padding: 5px 14px;
+      border-top: 1px solid rgba(199, 165, 106, 0.65);
+      border-bottom: 1px solid rgba(199, 165, 106, 0.65);
+      margin-bottom: 14px;
+    }
+
+    .wedding-date span.diamond {
+      color: var(--dorado-champan);
+      font-size: 0.75rem;
     }
 
     .tagline {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1rem;
-      color: #4c6e63;
-      margin-bottom: 24px;
-    }
-
-    .divider {
-      height: 1px;
-      width: 80px;
-      background: linear-gradient(90deg, transparent, var(--dorado-champan), transparent);
-      margin: 0 auto 24px;
+      font-size: 1.06rem;
+      line-height: 1.42;
+      color: #426358;
+      max-width: 360px;
+      margin: 0 auto 20px;
     }
 
     /* Tarjeta de subida */
     .upload-card {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(216, 200, 175, 0.75);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(216, 200, 175, 0.85);
       border-radius: 22px;
       padding: 24px 20px;
-      box-shadow: 0 12px 32px rgba(47, 93, 80, 0.06);
+      box-shadow: 0 12px 32px rgba(47, 93, 80, 0.07);
       backdrop-filter: blur(6px);
     }
 
@@ -105,9 +155,9 @@
 
     .input-group label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--verde-esmeralda);
       margin-bottom: 6px;
@@ -130,16 +180,16 @@
       border-color: var(--verde-esmeralda);
     }
 
-    /* Zona táctil de selección */
+    /* Zona táctil de selección desde galería */
     .drop-zone {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       border: 1.5px dashed var(--dorado-champan);
-      background-color: rgba(247, 243, 235, 0.85);
+      background-color: rgba(247, 243, 235, 0.9);
       border-radius: 16px;
-      padding: 28px 16px;
+      padding: 26px 16px;
       cursor: pointer;
       transition: all 0.2s ease;
       margin-bottom: 16px;
@@ -147,14 +197,14 @@
 
     .drop-zone:active {
       transform: scale(0.985);
-      background-color: rgba(216, 200, 175, 0.25);
+      background-color: rgba(216, 200, 175, 0.28);
     }
 
     .drop-icon {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background-color: rgba(230, 182, 41, 0.18);
+      background-color: rgba(230, 182, 41, 0.2);
       color: var(--verde-esmeralda);
       display: flex;
       align-items: center;
@@ -203,7 +253,7 @@
       height: 22px;
       border-radius: 50%;
       border: none;
-      background: rgba(47, 93, 80, 0.85);
+      background: rgba(47, 93, 80, 0.88);
       color: #fff;
       font-size: 13px;
       cursor: pointer;
@@ -232,7 +282,7 @@
     .btn-submit:disabled {
       background-color: var(--verde-salvia);
       cursor: not-allowed;
-      opacity: 0.75;
+      opacity: 0.78;
     }
 
     .btn-submit:not(:disabled):active {
@@ -267,18 +317,14 @@
       font-weight: 500;
     }
 
-    /* Píldoras decorativas de paleta */
-    .palette-accents {
+    /* Franja botánica inferior inspirada en la papelería */
+    .botanical-footer {
+      margin-top: 26px;
       display: flex;
       justify-content: center;
-      gap: 8px;
-      margin-top: 24px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
+      align-items: flex-end;
+      gap: 14px;
+      opacity: 0.92;
     }
 
     /* Sección Galería Pública (solo aparece si la activas en Apps Script) */
@@ -310,27 +356,138 @@
   </style>
 </head>
 <body>
+  <!-- Decoración floral superior izquierda (Girasol, Lavanda y Hojas de Salvia) -->
+  <svg class="floral-corner floral-top-left" viewBox="0 0 140 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 145C24 105 42 74 72 44" stroke="#7A8F72" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M26 112C12 104 6 92 8 82C18 85 25 96 26 112Z" fill="#A8B39A"/>
+    <path d="M44 82C58 84 68 78 72 68C61 66 50 72 44 82Z" fill="#A8B39A"/>
+    <!-- Lavanda -->
+    <path d="M18 98C22 65 30 38 42 16" stroke="#7A8F72" stroke-width="1.3" stroke-linecap="round"/>
+    <ellipse cx="41" cy="18" rx="3.2" ry="5" transform="rotate(20 41 18)" fill="#B8A7D8"/>
+    <ellipse cx="35" cy="27" rx="3.5" ry="5" transform="rotate(-15 35 27)" fill="#B8A7D8"/>
+    <ellipse cx="42" cy="31" rx="3.5" ry="5" transform="rotate(25 42 31)" fill="#9E8BC4"/>
+    <ellipse cx="31" cy="39" rx="3.5" ry="5" transform="rotate(-20 31 39)" fill="#B8A7D8"/>
+    <ellipse cx="38" cy="43" rx="3.5" ry="5" transform="rotate(20 38 43)" fill="#B8A7D8"/>
+    <!-- Girasol -->
+    <g transform="translate(74, 42)">
+      <ellipse cx="0" cy="-16" rx="4" ry="10" fill="#E6B629"/>
+      <ellipse cx="0" cy="16" rx="4" ry="10" fill="#E6B629"/>
+      <ellipse cx="-16" cy="0" rx="10" ry="4" fill="#E6B629"/>
+      <ellipse cx="16" cy="0" rx="10" ry="4" fill="#E6B629"/>
+      <ellipse cx="-11" cy="-11" rx="4" ry="9" transform="rotate(-45 -11 -11)" fill="#E6B629"/>
+      <ellipse cx="11" cy="11" rx="4" ry="9" transform="rotate(-45 11 11)" fill="#E6B629"/>
+      <ellipse cx="11" cy="-11" rx="4" ry="9" transform="rotate(45 11 -11)" fill="#E6B629"/>
+      <ellipse cx="-11" cy="11" rx="4" ry="9" transform="rotate(45 -11 11)" fill="#E6B629"/>
+      <circle cx="0" cy="0" r="8.5" fill="#5B442A"/>
+      <circle cx="0" cy="0" r="5" fill="#C7A56A" opacity="0.65"/>
+    </g>
+    <!-- Flor silvestre rosa empolvado -->
+    <g transform="translate(26, 126)">
+      <circle cx="0" cy="-8" r="5" fill="#D8B2C7"/>
+      <circle cx="8" cy="-2" r="5" fill="#D8B2C7"/>
+      <circle cx="5" cy="7" r="5" fill="#D8B2C7"/>
+      <circle cx="-5" cy="7" r="5" fill="#D8B2C7"/>
+      <circle cx="-8" cy="-2" r="5" fill="#D8B2C7"/>
+      <circle cx="0" cy="0" r="3.5" fill="#E6B629"/>
+    </g>
+  </svg>
+
+  <!-- Decoración floral superior derecha -->
+  <svg class="floral-corner floral-top-right" viewBox="0 0 140 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 145C24 105 42 74 72 44" stroke="#7A8F72" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M26 112C12 104 6 92 8 82C18 85 25 96 26 112Z" fill="#A8B39A"/>
+    <path d="M44 82C58 84 68 78 72 68C61 66 50 72 44 82Z" fill="#A8B39A"/>
+    <path d="M18 98C22 65 30 38 42 16" stroke="#7A8F72" stroke-width="1.3" stroke-linecap="round"/>
+    <ellipse cx="41" cy="18" rx="3.2" ry="5" transform="rotate(20 41 18)" fill="#B8A7D8"/>
+    <ellipse cx="35" cy="27" rx="3.5" ry="5" transform="rotate(-15 35 27)" fill="#B8A7D8"/>
+    <ellipse cx="42" cy="31" rx="3.5" ry="5" transform="rotate(25 42 31)" fill="#9E8BC4"/>
+    <ellipse cx="31" cy="39" rx="3.5" ry="5" transform="rotate(-20 31 39)" fill="#B8A7D8"/>
+    <!-- Margarita blanca -->
+    <g transform="translate(74, 42)">
+      <ellipse cx="0" cy="-15" rx="3.5" ry="9" fill="#FFFFFF"/>
+      <ellipse cx="0" cy="15" rx="3.5" ry="9" fill="#FFFFFF"/>
+      <ellipse cx="-15" cy="0" rx="9" ry="3.5" fill="#FFFFFF"/>
+      <ellipse cx="15" cy="0" rx="9" ry="3.5" fill="#FFFFFF"/>
+      <ellipse cx="-10.5" cy="-10.5" rx="3.5" ry="8.5" transform="rotate(-45 -10.5 -10.5)" fill="#FFFFFF"/>
+      <ellipse cx="10.5" cy="10.5" rx="3.5" ry="8.5" transform="rotate(-45 10.5 10.5)" fill="#FFFFFF"/>
+      <ellipse cx="10.5" cy="-10.5" rx="3.5" ry="8.5" transform="rotate(45 10.5 -10.5)" fill="#FFFFFF"/>
+      <ellipse cx="-10.5" cy="10.5" rx="3.5" ry="8.5" transform="rotate(45 -10.5 10.5)" fill="#FFFFFF"/>
+      <circle cx="0" cy="0" r="6.5" fill="#E6B629"/>
+    </g>
+    <!-- Flor rosa empolvado -->
+    <g transform="translate(26, 126)">
+      <circle cx="0" cy="-8" r="5" fill="#D8B2C7"/>
+      <circle cx="8" cy="-2" r="5" fill="#D8B2C7"/>
+      <circle cx="5" cy="7" r="5" fill="#D8B2C7"/>
+      <circle cx="-5" cy="7" r="5" fill="#D8B2C7"/>
+      <circle cx="-8" cy="-2" r="5" fill="#D8B2C7"/>
+      <circle cx="0" cy="0" r="3.5" fill="#E6B629"/>
+    </g>
+  </svg>
+
   <div class="container">
-    <!-- Ícono Girasol / Botánico -->
-    <div class="botanical-mark">
-      <svg viewBox="0 0 64 64" width="48" height="48" fill="none">
-        <circle cx="32" cy="32" r="9" fill="#C7A56A"/>
-        <circle cx="32" cy="32" r="5" fill="#2F5D50"/>
-        <path d="M32 8C34 14 34 18 32 21C30 18 30 14 32 8Z" fill="#E6B629"/>
-        <path d="M32 56C34 50 34 46 32 43C30 46 30 50 32 56Z" fill="#E6B629"/>
-        <path d="M8 32C14 30 18 30 21 32C18 34 14 34 8 32Z" fill="#E6B629"/>
-        <path d="M56 32C50 30 46 30 43 32C46 34 50 34 56 32Z" fill="#E6B629"/>
-        <path d="M15 15C20 18 23 21 24 24C21 23 18 20 15 15Z" fill="#E6B629"/>
-        <path d="M49 49C44 46 41 43 40 40C43 41 46 44 49 49Z" fill="#E6B629"/>
-        <path d="M49 15C46 20 43 23 40 24C41 21 44 18 49 15Z" fill="#E6B629"/>
-        <path d="M15 49C18 44 21 41 24 40C23 43 20 46 15 49Z" fill="#E6B629"/>
+    <!-- Logo Oficial Zulay y Julio · Boda PIL 2027 -->
+    <div class="logo-seal">
+      <svg viewBox="0 0 260 260" width="142" height="142" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Zulay y Julio Boda PIL 2027">
+        <defs>
+          <path id="topArc" d="M 38,130 A 92,92 0 1,1 222,130" />
+          <path id="bottomArc" d="M 34,132 A 96,96 0 0,0 226,132" />
+        </defs>
+
+        <!-- Doble anillo verde esmeralda -->
+        <circle cx="130" cy="130" r="118" fill="none" stroke="#2F5D50" stroke-width="1.6"/>
+        <circle cx="130" cy="130" r="76" fill="none" stroke="#2F5D50" stroke-width="1.4"/>
+
+        <!-- Texto curvo superior -->
+        <text fill="#2F5D50" font-family="'Cormorant Garamond', Georgia, serif" font-size="16.5" font-weight="600" letter-spacing="5.5">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">ZULAY Y JULIO</textPath>
+        </text>
+
+        <!-- Texto curvo inferior -->
+        <text fill="#2F5D50" font-family="'Cormorant Garamond', Georgia, serif" font-size="15.5" font-weight="600" letter-spacing="5.2">
+          <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">BODA PIL 2027</textPath>
+        </text>
+
+        <!-- Adornos laterales (líneas + flor de 4 pétalos) -->
+        <line x1="25" y1="115" x2="39" y2="115" stroke="#2F5D50" stroke-width="1.2"/>
+        <g transform="translate(32,130)" fill="#2F5D50">
+          <ellipse cx="0" cy="-4.5" rx="2" ry="3.5"/>
+          <ellipse cx="0" cy="4.5" rx="2" ry="3.5"/>
+          <ellipse cx="-4.5" cy="0" rx="3.5" ry="2"/>
+          <ellipse cx="4.5" cy="0" rx="3.5" ry="2"/>
+        </g>
+        <line x1="25" y1="145" x2="39" y2="145" stroke="#2F5D50" stroke-width="1.2"/>
+
+        <line x1="221" y1="115" x2="235" y2="115" stroke="#2F5D50" stroke-width="1.2"/>
+        <g transform="translate(228,130)" fill="#2F5D50">
+          <ellipse cx="0" cy="-4.5" rx="2" ry="3.5"/>
+          <ellipse cx="0" cy="4.5" rx="2" ry="3.5"/>
+          <ellipse cx="-4.5" cy="0" rx="3.5" ry="2"/>
+          <ellipse cx="4.5" cy="0" rx="3.5" ry="2"/>
+        </g>
+        <line x1="221" y1="145" x2="235" y2="145" stroke="#2F5D50" stroke-width="1.2"/>
+
+        <!-- Monograma central ZJ con detalle botánico -->
+        <text x="90" y="144" fill="#2F5D50" font-family="'Cormorant Garamond', Georgia, serif" font-size="78" font-weight="600">Z</text>
+        <text x="131" y="164" fill="#2F5D50" font-family="'Cormorant Garamond', Georgia, serif" font-size="78" font-weight="600">J</text>
+        <!-- Ramita que cruza el monograma -->
+        <path d="M98 138C115 123 135 128 148 144C156 153 166 152 174 143" fill="none" stroke="#2F5D50" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M123 128C123 120 128 115 135 115C134 122 129 127 123 128Z" fill="#2F5D50"/>
+        <path d="M135 132C138 124 144 121 150 122C147 128 141 132 135 132Z" fill="#2F5D50"/>
+        <path d="M127 131C124 137 119 140 113 139C116 134 121 131 127 131Z" fill="#2F5D50"/>
       </svg>
     </div>
 
     <h1>Verano<br>en Flor</h1>
     <p class="subtitle">Florecer donde estamos.</p>
-    <p class="tagline">Un jardín que crece con nosotros · Comparte tus fotos</p>
-    <div class="divider"></div>
+
+    <div class="wedding-date">
+      <span class="diamond">✦</span>
+      <span>21 de febrero de 2027</span>
+      <span class="diamond">✦</span>
+    </div>
+
+    <p class="tagline">Un jardín que crece con nosotros, un jardín al que siempre podamos volver - Comparte tus fotos</p>
 
     <div class="upload-card">
       <div class="input-group">
@@ -340,20 +497,23 @@
 
       <label class="drop-zone" for="photoInput">
         <div class="drop-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-            <circle cx="12" cy="13" r="4"/>
+          <!-- Ícono de galería de fotos -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
           </svg>
         </div>
-        <span class="drop-title">Toca para elegir o tomar fotos</span>
-        <span class="drop-hint">Puedes seleccionar varias a la vez</span>
+        <span class="drop-title">Toca para elegir fotos de tu galería</span>
+        <span class="drop-hint">Selecciona una o varias fotos guardadas</span>
       </label>
-      <input type="file" id="photoInput" accept="image/*" multiple hidden />
+      <!-- Solo galería de imágenes (sin atributo capture) -->
+      <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple hidden />
 
       <div class="preview-grid" id="previewGrid"></div>
 
       <button class="btn-submit" id="uploadBtn" disabled>
-        Guardar en nuestro álbum
+        Guardar en nuestro jardín
       </button>
 
       <div class="progress-wrapper" id="progressWrapper">
@@ -364,12 +524,68 @@
       </div>
     </div>
 
-    <div class="palette-accents">
-      <span class="dot" style="background:#A8B39A"></span>
-      <span class="dot" style="background:#B8A7D8"></span>
-      <span class="dot" style="background:#D8B2C7"></span>
-      <span class="dot" style="background:#E6B629"></span>
-      <span class="dot" style="background:#C7A56A"></span>
+    <!-- Hilera botánica inferior (Girasol, Lavanda, Margarita y Cosmos) -->
+    <div class="botanical-footer" aria-hidden="true">
+      <!-- Tallo 1: Girasol -->
+      <svg width="42" height="68" viewBox="0 0 42 68" fill="none">
+        <path d="M21 66V26" stroke="#7A8F72" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M21 48C13 46 9 40 10 35C16 36 20 42 21 48Z" fill="#A8B39A"/>
+        <path d="M21 42C29 40 33 34 32 29C26 30 22 36 21 42Z" fill="#A8B39A"/>
+        <g transform="translate(21,20)">
+          <ellipse cx="0" cy="-11" rx="2.8" ry="7" fill="#E6B629"/>
+          <ellipse cx="0" cy="11" rx="2.8" ry="7" fill="#E6B629"/>
+          <ellipse cx="-11" cy="0" rx="7" ry="2.8" fill="#E6B629"/>
+          <ellipse cx="11" cy="0" rx="7" ry="2.8" fill="#E6B629"/>
+          <ellipse cx="-8" cy="-8" rx="2.8" ry="6.5" transform="rotate(-45 -8 -8)" fill="#E6B629"/>
+          <ellipse cx="8" cy="8" rx="2.8" ry="6.5" transform="rotate(-45 8 8)" fill="#E6B629"/>
+          <ellipse cx="8" cy="-8" rx="2.8" ry="6.5" transform="rotate(45 8 -8)" fill="#E6B629"/>
+          <ellipse cx="-8" cy="8" rx="2.8" ry="6.5" transform="rotate(45 -8 8)" fill="#E6B629"/>
+          <circle cx="0" cy="0" r="6" fill="#5B442A"/>
+        </g>
+      </svg>
+
+      <!-- Tallo 2: Lavanda -->
+      <svg width="34" height="68" viewBox="0 0 34 68" fill="none">
+        <path d="M17 66V14" stroke="#7A8F72" stroke-width="1.5" stroke-linecap="round"/>
+        <ellipse cx="17" cy="12" rx="2.8" ry="4.2" fill="#B8A7D8"/>
+        <ellipse cx="12" cy="19" rx="3" ry="4" transform="rotate(-20 12 19)" fill="#B8A7D8"/>
+        <ellipse cx="22" cy="21" rx="3" ry="4" transform="rotate(20 22 21)" fill="#9E8BC4"/>
+        <ellipse cx="12" cy="28" rx="3" ry="4" transform="rotate(-20 12 28)" fill="#B8A7D8"/>
+        <ellipse cx="22" cy="30" rx="3" ry="4" transform="rotate(20 22 30)" fill="#B8A7D8"/>
+        <ellipse cx="13" cy="37" rx="2.8" ry="3.8" transform="rotate(-15 13 37)" fill="#9E8BC4"/>
+        <ellipse cx="21" cy="39" rx="2.8" ry="3.8" transform="rotate(15 21 39)" fill="#B8A7D8"/>
+      </svg>
+
+      <!-- Tallo 3: Margarita silvestre -->
+      <svg width="42" height="68" viewBox="0 0 42 68" fill="none">
+        <path d="M21 66V25" stroke="#7A8F72" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M21 50C14 48 11 43 12 38C17 39 20 44 21 50Z" fill="#A8B39A"/>
+        <g transform="translate(21,21)">
+          <ellipse cx="0" cy="-11" rx="2.6" ry="7" fill="#FFFFFF"/>
+          <ellipse cx="0" cy="11" rx="2.6" ry="7" fill="#FFFFFF"/>
+          <ellipse cx="-11" cy="0" rx="7" ry="2.6" fill="#FFFFFF"/>
+          <ellipse cx="11" cy="0" rx="7" ry="2.6" fill="#FFFFFF"/>
+          <ellipse cx="-8" cy="-8" rx="2.6" ry="6.5" transform="rotate(-45 -8 -8)" fill="#FFFFFF"/>
+          <ellipse cx="8" cy="8" rx="2.6" ry="6.5" transform="rotate(-45 8 8)" fill="#FFFFFF"/>
+          <ellipse cx="8" cy="-8" rx="2.6" ry="6.5" transform="rotate(45 8 -8)" fill="#FFFFFF"/>
+          <ellipse cx="-8" cy="8" rx="2.6" ry="6.5" transform="rotate(45 -8 8)" fill="#FFFFFF"/>
+          <circle cx="0" cy="0" r="4.8" fill="#E6B629"/>
+        </g>
+      </svg>
+
+      <!-- Tallo 4: Flor Rosa Empolvado -->
+      <svg width="42" height="68" viewBox="0 0 42 68" fill="none">
+        <path d="M21 66V25" stroke="#7A8F72" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M21 46C28 44 31 39 30 34C25 35 22 40 21 46Z" fill="#A8B39A"/>
+        <g transform="translate(21,21)">
+          <circle cx="0" cy="-8" r="5.2" fill="#D8B2C7"/>
+          <circle cx="8" cy="-2" r="5.2" fill="#D8B2C7"/>
+          <circle cx="5" cy="7" r="5.2" fill="#D8B2C7"/>
+          <circle cx="-5" cy="7" r="5.2" fill="#D8B2C7"/>
+          <circle cx="-8" cy="-2" r="5.2" fill="#D8B2C7"/>
+          <circle cx="0" cy="0" r="3.8" fill="#C7A56A"/>
+        </g>
+      </svg>
     </div>
 
     <!-- Galería Pública Opcional -->
@@ -414,9 +630,9 @@
         reader.readAsDataURL(file);
       });
       uploadBtn.disabled = selectedFiles.length === 0;
-      uploadBtn.textContent = selectedFiles.length > 0 
-        ? `Subir ${selectedFiles.length} ${selectedFiles.length === 1 ? 'foto' : 'fotos'}`
-        : 'Guardar en nuestro álbum';
+      uploadBtn.textContent = selectedFiles.length > 0
+        ? `Guardar ${selectedFiles.length} ${selectedFiles.length === 1 ? 'foto' : 'fotos'} en nuestro jardín`
+        : 'Guardar en nuestro jardín';
     }
 
     window.removeFile = (index) => {
