@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nuestro Jardín · Zulay & Julio · 21 de febrero de 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --marfil-calido: #F7F3EB;
+      --beige-lino: #D8C8AF;
+      --verde-salvia: #A8B39A;
+      --verde-tallo: #6E8268;
+      --lavanda: #B8A7D8;
+      --rosa-empolvado: #D8B2C7;
+      --amarillo-girasol: #E6B629;
+      --verde-esmeralda: #2F5D50;
+      --dorado-champan: #C7A56A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--marfil-calido);
+      color: var(--verde-esmeralda);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(230, 182, 41, 0.13) 0%, transparent 50%),
+        radial-gradient(circle at 10% 30%, rgba(184, 167, 216, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 90% 35%, rgba(216, 178, 199, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #F7F3EB 0%, #F5F1E7 55%, #EBECE2 85%, #DFE5D7 100%);
+    }
+
+    /* Cabecera editorial */
+    .garden-header {
+      text-align: center;
+      padding: 28px 18px 18px;
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .couple-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 2.7rem;
+      line-height: 0.88;
+      color: var(--verde-esmeralda);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .couple-title .line-top {
+      transform: translateX(-22px);
+    }
+
+    .couple-title .line-bottom {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      transform: translateX(22px);
+    }
+
+    .couple-title .ampersand {
+      color: var(--verde-salvia);
+      font-size: 2rem;
+      font-weight: 400;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.32rem;
+      color: var(--verde-esmeralda);
+      margin-bottom: 6px;
+    }
+
+    .wedding-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 0.96rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--verde-esmeralda);
+      padding: 4px 12px;
+      border-top: 1px solid rgba(199, 165, 106, 0.6);
+      border-bottom: 1px solid rgba(199, 165, 106, 0.6);
+      margin-bottom: 16px;
+    }
+
+    .wedding-date .diamond {
+      color: var(--dorado-champan);
+      font-size: 0.7rem;
+    }
+
+    /* Barra de estado y acciones */
+    .garden-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .pill-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(216, 200, 175, 0.9);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--verde-esmeralda);
+      backdrop-filter: blur(6px);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--amarillo-girasol);
+      box-shadow: 0 0 0 0 rgba(230, 182, 41, 0.65);
+      animation: pulseLive 2.2s infinite;
+    }
+
+    @keyframes pulseLive {
+      0% { box-shadow: 0 0 0 0 rgba(230, 182, 41, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(230, 182, 41, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(230, 182, 41, 0); }
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--verde-esmeralda);
+      background: var(--verde-esmeralda);
+      color: var(--marfil-calido);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn-action.secondary {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--verde-esmeralda);
+      border-color: var(--beige-lino);
+    }
+
+    .btn-action:active {
+      transform: scale(0.96);
+    }
+
+    /* Pradera / Contenedor del jardín */
+    .meadow-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      margin: 12px auto 0;
+      padding: 18px 12px 90px;
+      min-height: 60vh;
+    }
+
+    .garden-bed {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 14px 10px;
+      align-items: end;
+      justify-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (min-width: 640px) {
+      .garden-bed {
+        grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+        gap: 20px 16px;
+      }
+    }
+
+    /* Cada planta (tallo + flor + foto) */
+    .flower-plant {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      width: 100%;
+      max-width: 190px;
+      padding-top: var(--stem-offset, 12px);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transform-origin: bottom center;
+      animation: breeze var(--sway-duration, 5.5s) ease-in-out var(--sway-delay, 0s) infinite;
+      will-change: transform;
+    }
+
+    /* Efecto de brisa suave y natural */
+    @keyframes breeze {
+      0%, 100% {
+        transform: rotate(calc(var(--sway-angle, 2.2deg) * -1));
+      }
+      50% {
+        transform: rotate(var(--sway-angle, 2.2deg));
+      }
+    }
+
+    .flower-plant:hover {
+      z-index: 10;
+    }
+
+    .flower-plant:hover .flower-head {
+      transform: scale(1.06);
+    }
+
+    /* Cabeza de la flor (pétalos SVG + foto circular en el centro) */
+    .flower-head {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 8px 14px rgba(47, 93, 80, 0.14));
+      z-index: 2;
+    }
+
+    @media (min-width: 640px) {
+      .flower-head {
+        width: 172px;
+        height: 172px;
+      }
+    }
+
+    .petals-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Medallón de la foto dentro de la flor */
+    .photo-core {
+      position: relative;
+      width: 58%;
+      height: 58%;
+      border-radius: 50%;
+      overflow: hidden;
+      z-index: 3;
+      border: 2.5px solid rgba(247, 243, 235, 0.92);
+      box-shadow:
+        inset 0 0 12px rgba(47, 93, 80, 0.25),
+        0 3px 10px rgba(47, 93, 80, 0.22);
+      background-color: var(--beige-lino);
+    }
+
+    .photo-core img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .flower-plant:hover .photo-core img {
+      transform: scale(1.08);
+    }
+
+    /* Tallo y hojas */
+    .stem-wrapper {
+      width: 78px;
+      height: var(--stem-height, 64px);
+      margin-top: -18px;
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .stem-wrapper svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Etiqueta delicada del invitado al pie del tallo */
+    .guest-tag {
+      margin-top: -6px;
+      background: rgba(247, 243, 235, 0.86);
+      border: 1px solid rgba(216, 200, 175, 0.85);
+      color: var(--verde-esmeralda);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 2px 11px;
+      border-radius: 999px;
+      max-width: 145px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 2px 6px rgba(47, 93, 80, 0.07);
+      z-index: 3;
+    }
+
+    /* Animación de brote al aparecer nuevas flores */
+    .flower-plant.bloom-in {
+      animation:
+        bloomPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) both,
+        breeze var(--sway-duration, 5.5s) ease-in-out var(--sway-delay, 0s) infinite;
+    }
+
+    @keyframes bloomPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.55) translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Botón ver más flores */
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 32px;
+      display: none;
+    }
+
+    /* Estado vacío o cargando */
+    .empty-state {
+      text-align: center;
+      padding: 64px 20px;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .empty-state h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      font-size: 0.92rem;
+      color: #537065;
+      line-height: 1.5;
+    }
+
+    /* Follaje inferior decorativo (césped suave en el borde) */
+    .meadow-ground {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 26px;
+      background: linear-gradient(180deg, transparent, rgba(168, 179, 154, 0.38));
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Lightbox / Visor ampliado */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 42, 36, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .lightbox.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(247, 243, 235, 0.35);
+      background: rgba(47, 93, 80, 0.75);
+      color: var(--marfil-calido);
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 860px;
+      max-height: 76dvh;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 74dvh;
+      border-radius: 16px;
+      border: 3px solid rgba(247, 243, 235, 0.85);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+      object-fit: contain;
+      background: #1f332c;
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(247, 243, 235, 0.3);
+      background: rgba(47, 93, 80, 0.78);
+      color: var(--marfil-calido);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-prev { left: 6px; }
+    .nav-next { right: 6px; }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      text-align: center;
+      color: var(--marfil-calido);
+    }
+
+    .lightbox-guest {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-style: italic;
+    }
+
+    .lightbox-meta {
+      font-size: 0.8rem;
+      color: var(--beige-lino);
+      margin-top: 2px;
+    }
+
+    /* Respeto a usuarios con preferencia de movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      .flower-plant { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="garden-header">
+    <h1 class="couple-title" aria-label="Zulay & Julio">
+      <span class="line-top">Zulay</span>
+      <span class="line-bottom"><span class="ampersand">&amp;</span><span>Julio</span></span>
+    </h1>
+    <p class="subtitle">Nuestro jardín en flor</p>
+    <div class="wedding-date">
+      <span class="diamond">✦</span>
+      <span>21 de febrero de 2027</span>
+      <span class="diamond">✦</span>
+    </div>
+
+    <div class="garden-toolbar">
+      <div class="pill-counter">
+        <span class="live-dot"></span>
+        <span id="flowerCounter">Cargando jardín...</span>
+      </div>
+      <a href="index.html" class="btn-action">+ Plantar una foto</a>
+      <button type="button" class="btn-action secondary" id="refreshBtn">Actualizar</button>
+    </div>
+  </header>
+
+  <main class="meadow-wrapper">
+    <div class="empty-state" id="emptyState">
+      <h2>Preparando el jardín...</h2>
+      <p>Cada foto que compartan los invitados florecerá aquí en vivo.</p>
+    </div>
+
+    <section class="garden-bed" id="gardenBed" aria-label="Álbum de flores con fotos de la boda"></section>
+
+    <div class="load-more-wrap" id="loadMoreWrap">
+      <button type="button" class="btn-action secondary" id="loadMoreBtn">Ver más flores del jardín</button>
+    </div>
+  </main>
+
+  <div class="meadow-ground" aria-hidden="true"></div>
+
+  <!-- Visor ampliado (Lightbox) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button type="button" class="lightbox-close" id="closeLightbox" aria-label="Cerrar">×</button>
+    <div class="lightbox-stage">
+      <button type="button" class="nav-btn nav-prev" id="prevPhoto" aria-label="Foto anterior">‹</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="Recuerdo de la boda" />
+      <button type="button" class="nav-btn nav-next" id="nextPhoto" aria-label="Foto siguiente">›</button>
+    </div>
+    <div class="lightbox-caption">
+      <div class="lightbox-guest" id="lightboxGuest"></div>
+      <div class="lightbox-meta" id="lightboxMeta"></div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxxSH5NyQ-53dLxGP-kgc_prDqKZ_MztZSoQxcGno49xzNQycY_zInrvoviMOdf5u9hhA/exec';
+
+    const gardenBed = document.getElementById('gardenBed');
+    const emptyState = document.getElementById('emptyState');
+    const flowerCounter = document.getElementById('flowerCounter');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const loadMoreWrap = document.getElementById('loadMoreWrap');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxGuest = document.getElementById('lightboxGuest');
+    const lightboxMeta = document.getElementById('lightboxMeta');
+    const closeLightboxBtn = document.getElementById('closeLightbox');
+    const prevPhotoBtn = document.getElementById('prevPhoto');
+    const nextPhotoBtn = document.getElementById('nextPhoto');
+
+    let allPhotos = [];
+    let renderedIds = new Set();
+    let visibleLimit = 36;
+    let currentIndex = 0;
+
+    // Genera un número determinístico (0 a 1) a partir del ID de la foto
+    // Así cada foto conserva siempre la misma flor, altura y movimiento al recargar
+    function hashFromId(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) - hash) + str.charCodeAt(i);
+        hash |= 0;
+      }
+      return Math.abs(hash);
+    }
+
+    // Genera pétalos SVG multicapa realistas según el tipo de flor de la paleta
+    function createPetalsSVG(flowerType, uniqueId) {
+      const configs = [
+        // 0: Girasol (Amarillo girasol + dorado champán)
+        {
+          count: 16,
+          outerColor1: '#F3C94B',
+          outerColor2: '#D99E1E',
+          innerColor1: '#E6B629',
+          innerColor2: '#C78A16',
+          petalRx: 11,
+          petalRy: 36,
+          innerRx: 9,
+          innerRy: 31,
+          ringColor: '#4A2C18'
+        },
+        // 1: Margarita silvestre (Blanco marfil + crema suave)
+        {
+          count: 14,
+          outerColor1: '#FFFFFF',
+          outerColor2: '#ECE4D3',
+          innerColor1: '#FAF7F0',
+          innerColor2: '#E5DAC6',
+          petalRx: 11.5,
+          petalRy: 35,
+          innerRx: 9.5,
+          innerRy: 30,
+          ringColor: '#E6B629'
+        },
+        // 2: Cosmos rosa empolvado
+        {
+          count: 10,
+          outerColor1: '#E7C8D9',
+          outerColor2: '#C796B1',
+          innerColor1: '#D8B2C7',
+          innerColor2: '#B884A1',
+          petalRx: 17,
+          petalRy: 35,
+          innerRx: 13,
+          innerRy: 29,
+          ringColor: '#C7A56A'
+        },
+        // 3: Flor lavanda / aster
+        {
+          count: 12,
+          outerColor1: '#CFC1E8',
+          outerColor2: '#9E8BC4',
+          innerColor1: '#B8A7D8',
+          innerColor2: '#8B76B3',
+          petalRx: 13.5,
+          petalRy: 35,
+          innerRx: 10.5,
+          innerRy: 29,
+          ringColor: '#C7A56A'
+        }
+      ];
+
+      const cfg = configs[flowerType % configs.length];
+      let outerPetals = '';
+      let innerPetals = '';
+
+      for (let i = 0; i < cfg.count; i++) {
+        const angle = (360 / cfg.count) * i;
+        const innerAngle = angle + (180 / cfg.count);
+        outerPetals += `<ellipse cx="100" cy="42" rx="${cfg.petalRx}" ry="${cfg.petalRy}" fill="url(#gOut_${uniqueId})" transform="rotate(${angle} 100 100)" />`;
+        innerPetals += `<ellipse cx="100" cy="48" rx="${cfg.innerRx}" ry="${cfg.innerRy}" fill="url(#gIn_${uniqueId})" transform="rotate(${innerAngle} 100 100)" opacity="0.92" />`;
+      }
+
+      return `
+        <svg class="petals-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="gOut_${uniqueId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${cfg.outerColor1}"/>
+              <stop offset="100%" stop-color="${cfg.outerColor2}"/>
+            </linearGradient>
+            <linearGradient id="gIn_${uniqueId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${cfg.innerColor1}"/>
+              <stop offset="100%" stop-color="${cfg.innerColor2}"/>
+            </linearGradient>
+          </defs>
+          <g>${outerPetals}</g>
+          <g>${innerPetals}</g>
+          <circle cx="100" cy="100" r="61" fill="${cfg.ringColor}" opacity="0.9"/>
+        </svg>
+      `;
+    }
+
+    // Genera un tallo orgánico ligeramente curvo con hojas verde salvia
+    function createStemSVG(seed) {
+      const curve = (seed % 2 === 0) ? 34 : 46;
+      const flipLeaf = (seed % 3 === 0);
+      return `
+        <svg viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M40 0 Q ${curve} 45 40 90" stroke="#6E8268" stroke-width="3.2" stroke-linecap="round"/>
+          ${flipLeaf
+            ? `<path d="M39 38 C 20 34 10 22 14 14 C 24 16 34 26 39 38 Z" fill="#A8B39A"/>
+               <path d="M40 58 C 58 52 68 42 64 34 C 54 36 45 46 40 58 Z" fill="#8EA184"/>`
+            : `<path d="M40 34 C 58 28 68 18 64 10 C 54 12 45 22 40 34 Z" fill="#A8B39A"/>
+               <path d="M39 56 C 20 52 10 40 14 32 C 24 34 34 44 39 56 Z" fill="#8EA184"/>`
+          }
+        </svg>
+      `;
+    }
+
+    function createFlowerElement(photo, index, isNew) {
+      const seed = hashFromId(photo.id);
+      const flowerType = seed % 4;
+      const stemHeight = 46 + (seed % 38); // Alturas variadas entre 46px y 84px
+      const stemOffset = (seed % 4) * 8;
+      const swayDuration = (4.2 + ((seed % 30) / 10)).toFixed(1); // 4.2s a 7.2s
+      const swayDelay = -((seed % 50) / 10).toFixed(1);
+      const swayAngle = (1.6 + ((seed % 18) / 10)).toFixed(1); // 1.6deg a 3.4deg
+
+      const article = document.createElement('article');
+      article.className = isNew ? 'flower-plant bloom-in' : 'flower-plant';
+      article.dataset.id = photo.id;
+      article.style.setProperty('--stem-height', `${stemHeight}px`);
+      article.style.setProperty('--stem-offset', `${stemOffset}px`);
+      article.style.setProperty('--sway-duration', `${swayDuration}s`);
+      article.style.setProperty('--sway-delay', `${swayDelay}s`);
+      article.style.setProperty('--sway-angle', `${swayAngle}deg`);
+
+      const safeId = photo.id.replace(/[^a-zA-Z0-9]/g, '').slice(0, 12);
+
+      article.innerHTML = `
+        <div class="flower-head">
+          ${createPetalsSVG(flowerType, safeId)}
+          <div class="photo-core">
+            <img src="${photo.thumb}" alt="Foto compartida por ${escapeHtml(photo.guest)}" loading="lazy" />
+          </div>
+        </div>
+        <div class="stem-wrapper">
+          ${createStemSVG(seed)}
+        </div>
+        <div class="guest-tag">${escapeHtml(photo.guest)}</div>
+      `;
+
+      article.addEventListener('click', () => openLightbox(photo.id));
+      return article;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text || 'Invitado';
+      return div.innerHTML;
+    }
+
+    function renderGarden(photos, animateNew = false) {
+      allPhotos = photos;
+      const total = allPhotos.length;
+
+      if (total === 0) {
+        flowerCounter.textContent = '0 flores aún';
+        emptyState.style.display = 'block';
+        emptyState.innerHTML = `
+          <h2>El jardín espera su primera flor</h2>
+          <p>Escanea el QR o toca <strong>+ Plantar una foto</strong> para sembrar el primer recuerdo de la boda.</p>
+        `;
+        gardenBed.innerHTML = '';
+        loadMoreWrap.style.display = 'none';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      flowerCounter.textContent = `${total} ${total === 1 ? 'flor' : 'flores'} en nuestro jardín`;
+
+      const slice = allPhotos.slice(0, visibleLimit);
+      const isInitial = renderedIds.size === 0;
+
+      if (isInitial) {
+        gardenBed.innerHTML = '';
+        slice.forEach((photo, idx) => {
+          gardenBed.appendChild(createFlowerElement(photo, idx, true));
+          renderedIds.add(photo.id);
+        });
+      } else {
+        // Inserta solo las fotos nuevas al principio para no reiniciar la brisa de las existentes
+        const newOnes = slice.filter(p => !renderedIds.has(p.id));
+        newOnes.reverse().forEach((photo, idx) => {
+          const el = createFlowerElement(photo, idx, animateNew);
+          gardenBed.insertBefore(el, gardenBed.firstChild);
+          renderedIds.add(photo.id);
+        });
+      }
+
+      loadMoreWrap.style.display = total > visibleLimit ? 'block' : 'none';
+    }
+
+    async function fetchGarden(isAuto = false) {
+      if (isAuto && (document.hidden || lightbox.classList.contains('open'))) return;
+
+      if (!isAuto) {
+        refreshBtn.textContent = 'Actualizando...';
+        refreshBtn.disabled = true;
+      }
+
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        if (data.publicEnabled && Array.isArray(data.photos)) {
+          renderGarden(data.photos, true);
+        } else {
+          emptyState.style.display = 'block';
+          emptyState.innerHTML = `
+            <h2>Jardín en modo privado</h2>
+            <p>Muy pronto abriremos las puertas de nuestro jardín de recuerdos.</p>
+          `;
+        }
+      } catch (err) {
+        console.error('Error cargando jardín:', err);
+      } finally {
+        refreshBtn.textContent = 'Actualizar';
+        refreshBtn.disabled = false;
+      }
+    }
+
+    // Lightbox
+    function openLightbox(photoId) {
+      const idx = allPhotos.findIndex(p => p.id === photoId);
+      if (idx === -1) return;
+      currentIndex = idx;
+      updateLightboxView();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateLightboxView() {
+      const photo = allPhotos[currentIndex];
+      if (!photo) return;
+      lightboxImg.src = photo.full;
+      lightboxGuest.textContent = `Compartida por ${photo.guest}`;
+
+      const date = new Date(photo.createdAt);
+      const timeStr = date.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+      lightboxMeta.textContent = `Flor ${currentIndex + 1} de ${allPhotos.length} · ${timeStr} hs`;
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function showNext() {
+      if (allPhotos.length === 0) return;
+      currentIndex = (currentIndex + 1) % allPhotos.length;
+      updateLightboxView();
+    }
+
+    function showPrev() {
+      if (allPhotos.length === 0) return;
+      currentIndex = (currentIndex - 1 + allPhotos.length) % allPhotos.length;
+      updateLightboxView();
+    }
+
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    nextPhotoBtn.addEventListener('click', showNext);
+    prevPhotoBtn.addEventListener('click', showPrev);
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') showNext();
+      if (e.key === 'ArrowLeft') showPrev();
+    });
+
+    // Soporte para deslizar con el dedo en móvil dentro del visor
+    let touchStartX = 0;
+    lightbox.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        if (diff < 0) showNext();
+        else showPrev();
+      }
+    }, { passive: true });
+
+    refreshBtn.addEventListener('click', () => fetchGarden(false));
+
+    loadMoreBtn.addEventListener('click', () => {
+      visibleLimit += 30;
+      const slice = allPhotos.slice(0, visibleLimit);
+      slice.forEach((photo, idx) => {
+        if (!renderedIds.has(photo.id)) {
+          gardenBed.appendChild(createFlowerElement(photo, idx, true));
+          renderedIds.add(photo.id);
+        }
+      });
+      loadMoreWrap.style.display = allPhotos.length > visibleLimit ? 'block' : 'none';
+    });
+
+    // Carga inicial + auto-actualización suave cada 45-55s (con desfase aleatorio para 70 invitados)
+    fetchGarden(false);
+    const pollInterval = 45000 + Math.floor(Math.random() * 10000);
+    setInterval(() => fetchGarden(true), pollInterval);
+  </script>
+</body>
+</html>
