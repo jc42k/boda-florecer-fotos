@@ -200,10 +200,17 @@
     .landscape-hero {
       position: relative;
       width: 100%;
-      min-height: 320px;
-      padding: 16px 16px 96px;
+      min-height: 410px;
+      padding: 18px 16px 175px;
       overflow: hidden;
       background: linear-gradient(180deg, #E8F1F4 0%, #F4F5EE 44%, #F7F3EB 72%, #D7E2CB 100%);
+    }
+
+    @media (min-width: 640px) {
+      .landscape-hero {
+        min-height: 360px;
+        padding: 20px 16px 110px;
+      }
     }
 
     .sky-clouds {
@@ -227,30 +234,39 @@
       z-index: 2;
     }
 
-    .tree-btn {
+    /* Contenedor del Jacaranda + Termo animado */
+    .jacaranda-zone {
       position: absolute;
       bottom: 8px;
+      left: clamp(-14px, 2vw, 48px);
+      width: clamp(142px, 26vw, 265px);
+      z-index: 6;
+    }
+
+    .tree-btn {
       background: none;
       border: none;
       cursor: pointer;
       padding: 0;
-      z-index: 6;
+      width: 100%;
+      display: block;
       transition: transform 0.25s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .tree-btn:active { transform: scale(0.95); }
+    .tree-btn:active { transform: scale(0.96); }
 
     .tree-jacaranda {
-      left: clamp(-18px, 2vw, 48px);
-      width: clamp(142px, 27vw, 275px);
       transform-origin: bottom center;
       animation: treeSway 7.8s ease-in-out infinite;
     }
 
     .tree-araguaney {
-      right: clamp(-18px, 2vw, 48px);
-      width: clamp(142px, 27vw, 275px);
+      position: absolute;
+      bottom: 8px;
+      right: clamp(-14px, 2vw, 48px);
+      width: clamp(142px, 26vw, 265px);
+      z-index: 6;
       transform-origin: bottom center;
       animation: treeSway 8.6s ease-in-out -2.4s infinite;
     }
@@ -260,20 +276,84 @@
       50% { transform: rotate(1.1deg); }
     }
 
-    /* Cabecera elevada (sin nombres Zulay & Julio) */
+    /* Animación del termo cebando agua caliente */
+    .termo-overlay {
+      position: absolute;
+      left: 16%;
+      bottom: 18%;
+      width: 78%;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-16px) scale(0.92);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      z-index: 15;
+    }
+
+    .termo-overlay.pouring {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .water-stream {
+      stroke-dasharray: 8 6;
+      animation: streamFlow 0.35s linear infinite;
+    }
+
+    @keyframes streamFlow {
+      from { stroke-dashoffset: 14; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .steam-wisp {
+      animation: steamRise 1.4s ease-out infinite;
+    }
+
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translateY(4px); }
+      40% { opacity: 0.75; }
+      100% { opacity: 0; transform: translateY(-14px); }
+    }
+
+    /* Mensajito "Ey, no muevas la bombilla!!" */
+    .bombilla-toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(247, 243, 235, 0.98);
+      color: var(--verde-esmeralda);
+      border: 1.5px solid var(--dorado-champan);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(47, 93, 80, 0.22);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .bombilla-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Cabecera centrada bien despejada entre/arriba de los árboles */
     .garden-header {
       position: relative;
-      z-index: 4;
+      z-index: 5;
       text-align: center;
-      max-width: 440px;
+      max-width: 340px;
       margin: 0 auto;
-      padding: 2px 12px 0;
+      padding: 4px 10px 0;
       pointer-events: none;
     }
 
     .logo-seal {
-      width: 112px;
-      height: 112px;
+      width: 98px;
+      height: 98px;
       margin: 0 auto 8px;
       display: flex;
       align-items: center;
@@ -283,13 +363,15 @@
     .subtitle {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-weight: 500;
-      font-size: clamp(1.22rem, 3.8vw, 1.48rem);
+      font-weight: 600;
+      font-size: clamp(1.18rem, 4vw, 1.44rem);
       line-height: 1.25;
       color: var(--verde-esmeralda);
-      text-shadow: 0 1px 12px rgba(247, 243, 235, 0.98);
-      max-width: 340px;
-      margin: 0 auto;
+      background: rgba(247, 243, 235, 0.78);
+      padding: 6px 14px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(47, 93, 80, 0.06);
+      display: inline-block;
     }
 
     /* =========================================
@@ -331,11 +413,12 @@
     }
 
     .tree-hint {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
+      font-weight: 600;
       color: var(--verde-esmeralda);
       background: rgba(247, 243, 235, 0.92);
       border: 1px solid rgba(216, 200, 175, 0.9);
-      padding: 5px 14px;
+      padding: 5px 16px;
       border-radius: 999px;
       text-align: center;
       box-shadow: 0 2px 8px rgba(47, 93, 80, 0.08);
@@ -615,6 +698,11 @@
     <button type="button" class="btn-action secondary" id="refreshBtn">↻ Actualizar jardín</button>
   </aside>
 
+  <!-- Mensajito al tocar el mate -->
+  <div class="bombilla-toast" id="bombillaToast" role="status" aria-live="polite">
+    🧉 Ey, no muevas la bombilla!!
+  </div>
+
   <div id="petalsLayer" aria-hidden="true"></div>
 
   <!-- ESCENARIO SUPERIOR -->
@@ -625,119 +713,15 @@
       <path d="M560 45 Q600 22 650 38 Q695 20 735 46 L545 46 Z" fill="#FFFFFF" opacity="0.62"/>
     </svg>
 
-    <!-- Árbol de Jacaranda plantado en un Mate de Madera (izquierda · Argentina) -->
-    <button type="button" class="tree-btn tree-jacaranda" id="jacarandaTree" title="Toca el Jacaranda en su mate">
-      <svg viewBox="0 0 280 370" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="woodMate" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#7B4B2A"/>
-            <stop offset="45%" stop-color="#A66B3E"/>
-            <stop offset="100%" stop-color="#61371C"/>
-          </linearGradient>
-        </defs>
-
-        <!-- Tronco saliendo desde el mate -->
-        <path d="M132 276 C133 232 135 192 140 156 C144 128 124 106 102 90" stroke="#685446" stroke-width="14" stroke-linecap="round"/>
-        <path d="M136 180 C164 158 184 138 206 114" stroke="#685446" stroke-width="9" stroke-linecap="round"/>
-        <path d="M130 196 C104 176 84 156 68 136" stroke="#685446" stroke-width="8" stroke-linecap="round"/>
-
-        <!-- Copa de Jacaranda -->
-        <circle cx="88" cy="116" r="54" fill="#8E76BF" opacity="0.9"/>
-        <circle cx="144" cy="86" r="62" fill="#B8A7D8" opacity="0.95"/>
-        <circle cx="198" cy="114" r="50" fill="#9E89C9" opacity="0.92"/>
-        <circle cx="122" cy="138" r="46" fill="#C9BCE3" opacity="0.9"/>
-        <circle cx="170" cy="140" r="40" fill="#7F68B0" opacity="0.86"/>
-        <circle cx="62" cy="144" r="34" fill="#B8A7D8" opacity="0.88"/>
-        <circle cx="130" cy="68" r="9" fill="#E4DCF5"/>
-        <circle cx="178" cy="94" r="8" fill="#E4DCF5"/>
-        <circle cx="96" cy="108" r="7" fill="#E4DCF5"/>
-        <circle cx="152" cy="124" r="7" fill="#E4DCF5"/>
-
-        <!-- Sombra del mate -->
-        <ellipse cx="136" cy="356" rx="44" ry="8" fill="#465C41" opacity="0.28"/>
-
-        <!-- Bombilla plateada saliendo en diagonal -->
-        <path d="M148 274 L194 222" stroke="#D2D7DC" stroke-width="5.5" stroke-linecap="round"/>
-        <path d="M190 226 L199 216" stroke="#AEB6BF" stroke-width="6.5" stroke-linecap="round"/>
-
-        <!-- Yerba mate en la boca -->
-        <ellipse cx="136" cy="274" rx="34" ry="10" fill="#5D7D43"/>
-        <ellipse cx="126" cy="273" rx="14" ry="5" fill="#719453"/>
-
-        <!-- Cuerpo del Mate de madera -->
-        <path d="M98 278 C86 304 92 338 112 352 C122 357 150 357 160 352 C180 338 186 304 174 278 Z" fill="url(#woodMate)"/>
-        <!-- Vetas sutiles de madera -->
-        <path d="M112 292 C108 312 110 332 118 346" stroke="#593218" stroke-width="1.4" opacity="0.35" fill="none"/>
-        <path d="M156 294 C162 314 160 332 152 346" stroke="#593218" stroke-width="1.4" opacity="0.35" fill="none"/>
-        <!-- Virola metálica del mate -->
-        <ellipse cx="136" cy="278" rx="38" ry="9" fill="none" stroke="#D5C7B2" stroke-width="5"/>
-      </svg>
-    </button>
-
-    <!-- Árbol de Araguaney plantado sobre Arepa y Tequeño (derecha · Venezuela) -->
-    <button type="button" class="tree-btn tree-araguaney" id="araguaneyTree" title="Toca el Araguaney sobre su arepa y tequeño">
-      <svg viewBox="0 0 280 370" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="arepaGrad" cx="42%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#F7DF9C"/>
-            <stop offset="65%" stop-color="#E7BA61"/>
-            <stop offset="100%" stop-color="#C48B36"/>
-          </radialGradient>
-          <linearGradient id="tequenoGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#F2C872"/>
-            <stop offset="100%" stop-color="#C9872C"/>
-          </linearGradient>
-        </defs>
-
-        <!-- Tronco saliendo desde la arepa -->
-        <path d="M144 300 C145 248 144 200 140 156 C136 128 156 106 178 90" stroke="#685446" stroke-width="14" stroke-linecap="round"/>
-        <path d="M144 180 C116 158 96 138 74 114" stroke="#685446" stroke-width="9" stroke-linecap="round"/>
-        <path d="M150 196 C176 176 196 156 212 136" stroke="#685446" stroke-width="8" stroke-linecap="round"/>
-
-        <!-- Copa de Araguaney -->
-        <circle cx="192" cy="116" r="54" fill="#D49A18" opacity="0.92"/>
-        <circle cx="136" cy="86" r="62" fill="#E6B629" opacity="0.96"/>
-        <circle cx="82" cy="114" r="50" fill="#F2C94C" opacity="0.93"/>
-        <circle cx="158" cy="138" r="46" fill="#F5CE42" opacity="0.9"/>
-        <circle cx="110" cy="140" r="40" fill="#C98F14" opacity="0.86"/>
-        <circle cx="218" cy="144" r="34" fill="#E6B629" opacity="0.9"/>
-        <circle cx="150" cy="68" r="9" fill="#FCE694"/>
-        <circle cx="102" cy="94" r="8" fill="#FCE694"/>
-        <circle cx="184" cy="108" r="7" fill="#FCE694"/>
-        <circle cx="128" cy="124" r="7" fill="#FCE694"/>
-
-        <!-- Sombra debajo de la arepa y el tequeño -->
-        <ellipse cx="144" cy="354" rx="68" ry="10" fill="#465C41" opacity="0.28"/>
-
-        <!-- Arepa dorada (base principal) -->
-        <ellipse cx="140" cy="328" rx="54" ry="26" fill="url(#arepaGrad)" stroke="#B87E2A" stroke-width="1.8"/>
-        <!-- Tostaditos del budare -->
-        <ellipse cx="114" cy="322" rx="10" ry="5" fill="#B57224" opacity="0.55" transform="rotate(-12 114 322)"/>
-        <ellipse cx="164" cy="324" rx="11" ry="5.5" fill="#B57224" opacity="0.5" transform="rotate(10 164 324)"/>
-        <ellipse cx="136" cy="340" rx="12" ry="4.5" fill="#B57224" opacity="0.45"/>
-        <!-- Detalle sutil de queso blanco asomando en el borde de la arepa -->
-        <path d="M98 336 Q124 345 152 342" stroke="#FFFDF5" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
-
-        <!-- Tequeño dorado recostado a la derecha -->
-        <g transform="translate(178, 326) rotate(24)">
-          <rect x="-12" y="-32" width="24" height="62" rx="10" fill="url(#tequenoGrad)" stroke="#A8691F" stroke-width="1.5"/>
-          <!-- Bandas diagonales de masa envuelta -->
-          <path d="M-11 -18 L11 -10 M-11 -4 L11 4 M-11 10 L11 18" stroke="#9C5D18" stroke-width="1.8" opacity="0.55" stroke-linecap="round"/>
-          <!-- Puntita de queso derretido -->
-          <circle cx="0" cy="-31" r="4.5" fill="#FFFDF5"/>
-        </g>
-      </svg>
-    </button>
-
-    <!-- Cabecera centrada (solo Logo + Frase) -->
+    <!-- Cabecera centrada arriba de los árboles -->
     <header class="garden-header">
       <div class="logo-seal">
-        <svg viewBox="0 0 260 260" width="112" height="112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Zulay y Julio Boda PIL 2027">
+        <svg viewBox="0 0 260 260" width="98" height="98" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Zulay y Julio Boda PIL 2027">
           <defs>
             <path id="topArc" d="M 38,130 A 92,92 0 1,1 222,130" />
             <path id="bottomArc" d="M 34,132 A 96,96 0 0,0 226,132" />
           </defs>
-          <circle cx="130" cy="130" r="118" fill="rgba(247,243,235,0.72)" stroke="#2F5D50" stroke-width="1.6"/>
+          <circle cx="130" cy="130" r="118" fill="rgba(247,243,235,0.78)" stroke="#2F5D50" stroke-width="1.6"/>
           <circle cx="130" cy="130" r="76" fill="none" stroke="#2F5D50" stroke-width="1.4"/>
           <text fill="#2F5D50" font-family="'Cormorant Garamond', Georgia, serif" font-size="16.5" font-weight="600" letter-spacing="5.5">
             <textPath href="#topArc" startOffset="50%" text-anchor="middle">ZULAY Y JULIO</textPath>
@@ -772,6 +756,156 @@
       <p class="subtitle">Entre el Jacaranda y el Araguaney, nuestro jardín en flores</p>
     </header>
 
+    <!-- ZONA JACARANDA + MATE + TERMO -->
+    <div class="jacaranda-zone">
+      <!-- Termo animado (aparece al tocar el mate) -->
+      <div class="termo-overlay" id="termoOverlay" aria-hidden="true">
+        <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Termo inclinado cebando desde arriba hacia el mate -->
+          <g transform="translate(128, 62) rotate(-52)">
+            <!-- Cuerpo del termo verde clásico -->
+            <rect x="-24" y="-58" width="48" height="106" rx="10" fill="#2F5D50" stroke="#1E3E35" stroke-width="2"/>
+            <!-- Brillo metálico -->
+            <rect x="-15" y="-52" width="7" height="94" rx="3" fill="#467E6E" opacity="0.55"/>
+            <!-- Manija -->
+            <path d="M24 -36 L38 -36 C42 -36 44 -32 44 -28 L44 26 C44 30 42 34 38 34 L24 34" stroke="#1E3E35" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <!-- Cuello metálico y pico cebador -->
+            <rect x="-18" y="48" width="36" height="12" rx="3" fill="#CBD3D8" stroke="#8C979E" stroke-width="1.5"/>
+            <path d="M-8 60 L-5 74 L5 74 L8 60 Z" fill="#1E3E35"/>
+          </g>
+          <!-- Chorrito de agua caliente cayendo hacia la yerba -->
+          <path class="water-stream" d="M74 102 Q58 142 62 192" stroke="#D9F0FF" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <path class="water-stream" d="M74 102 Q58 142 62 192" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <!-- Vaporcito caliente -->
+          <path class="steam-wisp" d="M46 184 Q42 172 48 162" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <path class="steam-wisp" d="M74 182 Q78 170 72 158" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7" style="animation-delay:0.45s"/>
+        </svg>
+      </div>
+
+      <!-- Árbol de Jacaranda plantado en Mate de madera con Bombilla -->
+      <button type="button" class="tree-btn tree-jacaranda" id="jacarandaTree" title="Toca el Jacaranda o el mate">
+        <svg viewBox="0 0 280 375" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="woodMate" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#7B4B2A"/>
+              <stop offset="45%" stop-color="#A66B3E"/>
+              <stop offset="100%" stop-color="#61371C"/>
+            </linearGradient>
+            <linearGradient id="bombillaMetal" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#B9C2C9"/>
+              <stop offset="50%" stop-color="#F2F6F8"/>
+              <stop offset="100%" stop-color="#8F9AA2"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Tronco saliendo desde el mate -->
+          <path d="M132 276 C133 232 135 192 140 156 C144 128 124 106 102 90" stroke="#685446" stroke-width="14" stroke-linecap="round"/>
+          <path d="M136 180 C164 158 184 138 206 114" stroke="#685446" stroke-width="9" stroke-linecap="round"/>
+          <path d="M130 196 C104 176 84 156 68 136" stroke="#685446" stroke-width="8" stroke-linecap="round"/>
+
+          <!-- Copa de Jacaranda -->
+          <circle cx="88" cy="116" r="54" fill="#8E76BF" opacity="0.9"/>
+          <circle cx="144" cy="86" r="62" fill="#B8A7D8" opacity="0.95"/>
+          <circle cx="198" cy="114" r="50" fill="#9E89C9" opacity="0.92"/>
+          <circle cx="122" cy="138" r="46" fill="#C9BCE3" opacity="0.9"/>
+          <circle cx="170" cy="140" r="40" fill="#7F68B0" opacity="0.86"/>
+          <circle cx="62" cy="144" r="34" fill="#B8A7D8" opacity="0.88"/>
+          <circle cx="130" cy="68" r="9" fill="#E4DCF5"/>
+          <circle cx="178" cy="94" r="8" fill="#E4DCF5"/>
+          <circle cx="96" cy="108" r="7" fill="#E4DCF5"/>
+          <circle cx="152" cy="124" r="7" fill="#E4DCF5"/>
+
+          <!-- Grupo interactivo del MATE + BOMBILLA -->
+          <g id="mateHotspot" style="cursor: pointer;">
+            <!-- Sombra del mate -->
+            <ellipse cx="136" cy="360" rx="46" ry="8" fill="#465C41" opacity="0.28"/>
+
+            <!-- Bombilla metálica clara con boquilla curva -->
+            <path d="M150 278 L206 216 Q213 208 222 206" stroke="url(#bombillaMetal)" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+            <path d="M150 278 L206 216 Q213 208 222 206" stroke="#7E8A93" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.6"/>
+            <!-- Anillo enfriador de la bombilla -->
+            <ellipse cx="192" cy="231" rx="5.5" ry="3" transform="rotate(-48 192 231)" fill="#D5C7B2" stroke="#8F9AA2" stroke-width="1"/>
+
+            <!-- Yerba mate en la boca -->
+            <ellipse cx="136" cy="276" rx="36" ry="11" fill="#5D7D43"/>
+            <ellipse cx="125" cy="275" rx="15" ry="5.5" fill="#719453"/>
+            <circle cx="145" cy="276" r="2.2" fill="#4B6635"/>
+            <circle cx="120" cy="278" r="1.8" fill="#4B6635"/>
+
+            <!-- Cuerpo del Mate de madera -->
+            <path d="M96 280 C84 306 90 342 112 356 C122 361 150 361 160 356 C182 342 188 306 176 280 Z" fill="url(#woodMate)"/>
+            <path d="M112 294 C108 314 110 334 118 348" stroke="#593218" stroke-width="1.4" opacity="0.35" fill="none"/>
+            <path d="M156 296 C162 316 160 334 152 348" stroke="#593218" stroke-width="1.4" opacity="0.35" fill="none"/>
+            <!-- Virola metálica del mate -->
+            <ellipse cx="136" cy="280" rx="40" ry="9.5" fill="none" stroke="#D5C7B2" stroke-width="5.2"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Árbol de Araguaney sobre Arepa de Queso Llanero y Tequeño mordido (derecha · Venezuela) -->
+    <button type="button" class="tree-btn tree-araguaney" id="araguaneyTree" title="Toca el Araguaney">
+      <svg viewBox="0 0 280 375" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="arepaGrad" cx="42%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#F7DF9C"/>
+            <stop offset="65%" stop-color="#E7BA61"/>
+            <stop offset="100%" stop-color="#C48B36"/>
+          </radialGradient>
+          <linearGradient id="tequenoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F2C872"/>
+            <stop offset="100%" stop-color="#C9872C"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Tronco saliendo desde la arepa -->
+        <path d="M144 298 C145 248 144 200 140 156 C136 128 156 106 178 90" stroke="#685446" stroke-width="14" stroke-linecap="round"/>
+        <path d="M144 180 C116 158 96 138 74 114" stroke="#685446" stroke-width="9" stroke-linecap="round"/>
+        <path d="M150 196 C176 176 196 156 212 136" stroke="#685446" stroke-width="8" stroke-linecap="round"/>
+
+        <!-- Copa de Araguaney -->
+        <circle cx="192" cy="116" r="54" fill="#D49A18" opacity="0.92"/>
+        <circle cx="136" cy="86" r="62" fill="#E6B629" opacity="0.96"/>
+        <circle cx="82" cy="114" r="50" fill="#F2C94C" opacity="0.93"/>
+        <circle cx="158" cy="138" r="46" fill="#F5CE42" opacity="0.9"/>
+        <circle cx="110" cy="140" r="40" fill="#C98F14" opacity="0.86"/>
+        <circle cx="218" cy="144" r="34" fill="#E6B629" opacity="0.9"/>
+        <circle cx="150" cy="68" r="9" fill="#FCE694"/>
+        <circle cx="102" cy="94" r="8" fill="#FCE694"/>
+        <circle cx="184" cy="108" r="7" fill="#FCE694"/>
+        <circle cx="128" cy="124" r="7" fill="#FCE694"/>
+
+        <!-- Sombra debajo de la arepa y el tequeño -->
+        <ellipse cx="144" cy="360" rx="70" ry="10" fill="#465C41" opacity="0.28"/>
+
+        <!-- AREPA DE QUESO LLANERO -->
+        <!-- Mitad inferior de la arepa -->
+        <ellipse cx="136" cy="338" rx="54" ry="22" fill="#D59E47" stroke="#A87022" stroke-width="1.6"/>
+        <!-- Relleno abundante de Queso Llanero blanco rallado/en trozos -->
+        <path d="M84 333 Q102 324 120 330 Q138 322 156 329 Q174 323 188 333 Q170 347 136 348 Q102 347 84 333 Z" fill="#FFFDF7" stroke="#E8DEC8" stroke-width="1.2"/>
+        <!-- Hebras y trocitos de queso llanero asomando -->
+        <path d="M92 334 L106 340 M108 332 L124 342 M128 334 L144 341 M148 332 L164 340 M166 333 L178 338" stroke="#EFE6D2" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="102" cy="336" r="3.5" fill="#FFFFFF"/>
+        <circle cx="132" cy="339" r="4" fill="#FFFFFF"/>
+        <circle cx="160" cy="336" r="3.5" fill="#FFFFFF"/>
+        <!-- Mitad superior de la arepa dorada con marcas de budare -->
+        <ellipse cx="136" cy="322" rx="53" ry="20" fill="url(#arepaGrad)" stroke="#B87E2A" stroke-width="1.6"/>
+        <ellipse cx="112" cy="318" rx="10" ry="4.5" fill="#B57224" opacity="0.55" transform="rotate(-12 112 318)"/>
+        <ellipse cx="158" cy="320" rx="11" ry="5" fill="#B57224" opacity="0.5" transform="rotate(10 158 320)"/>
+        <ellipse cx="134" cy="330" rx="11" ry="4" fill="#B57224" opacity="0.45"/>
+
+        <!-- TEQUEÑO CON MORDISCO ARRIBA -->
+        <g transform="translate(184, 330) rotate(22)">
+          <!-- Queso blanco derretido expuesto en el mordisco superior -->
+          <path d="M-9 -20 Q-4 -29 0 -25 Q5 -30 9 -20 L8 -12 L-8 -12 Z" fill="#FFFDF5" stroke="#E5D9BD" stroke-width="1"/>
+          <!-- Cuerpo del tequeño con recorte de mordisco arriba -->
+          <path d="M-12 -18 Q-6 -12 0 -17 Q6 -12 12 -18 L12 22 C12 28 7 32 0 32 C-7 32 -12 28 -12 22 Z" fill="url(#tequenoGrad)" stroke="#A8691F" stroke-width="1.5"/>
+          <!-- Bandas diagonales de masa envuelta -->
+          <path d="M-11 -6 L11 2 M-11 8 L11 16 M-10 20 L10 26" stroke="#9C5D18" stroke-width="1.8" opacity="0.55" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </button>
+
     <svg class="hero-hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0,95 Q340,25 720,85 T1440,70 L1440,160 L0,160 Z" fill="#C4D3B4" opacity="0.72"/>
       <path d="M0,115 Q290,55 680,105 Q1080,150 1440,85 L1440,160 L0,160 Z" fill="#CDD9BE"/>
@@ -799,7 +933,7 @@
     </svg>
 
     <div class="interactive-bar">
-      <p class="tree-hint">Toca los árboles para soltar pétalos · Toca una flor para ampliar</p>
+      <p class="tree-hint">Toca los árboles</p>
       <a href="index.html" class="btn-action">+ Plantar una foto</a>
     </div>
 
@@ -844,6 +978,8 @@
     const loadMoreBtn = document.getElementById('loadMoreBtn');
     const guestSearch = document.getElementById('guestSearch');
     const petalsLayer = document.getElementById('petalsLayer');
+    const termoOverlay = document.getElementById('termoOverlay');
+    const bombillaToast = document.getElementById('bombillaToast');
 
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
@@ -858,6 +994,7 @@
     let searchQuery = '';
     let visibleLimit = 36;
     let currentIndex = 0;
+    let mateTimer = null;
 
     menuToggle.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -928,10 +1065,25 @@
       }
     }
 
+    // Al tocar el MATE: aparece el termo cebando agua caliente y el mensajito
+    document.getElementById('mateHotspot').addEventListener('click', (e) => {
+      e.stopPropagation();
+      termoOverlay.classList.add('pouring');
+      bombillaToast.classList.add('show');
+
+      if (mateTimer) clearTimeout(mateTimer);
+      mateTimer = setTimeout(() => {
+        termoOverlay.classList.remove('pouring');
+        bombillaToast.classList.remove('show');
+      }, 3600);
+    });
+
+    // Al tocar el árbol de Jacaranda: pétalos violetas + banderas de Argentina
     document.getElementById('jacarandaTree').addEventListener('click', () => {
       spawnTreeEffect(['#B8A7D8', '#9E89C9', '#C9BCE3', '#8870BA'], 'left', FLAG_ARGENTINA);
     });
 
+    // Al tocar el árbol de Araguaney: pétalos dorados + banderas de Venezuela
     document.getElementById('araguaneyTree').addEventListener('click', () => {
       spawnTreeEffect(['#E6B629', '#F5CE42', '#F2C94C', '#D49A18'], 'right', FLAG_VENEZUELA);
     });
