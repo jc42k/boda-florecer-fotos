@@ -59,9 +59,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .menu-toggle:active {
-      transform: scale(0.96);
-    }
+    .menu-toggle:active { transform: scale(0.96); }
 
     .menu-dropdown {
       position: fixed;
@@ -131,9 +129,7 @@
       outline: none;
     }
 
-    .search-input:focus {
-      border-color: var(--verde-esmeralda);
-    }
+    .search-input:focus { border-color: var(--verde-esmeralda); }
 
     .btn-action {
       display: inline-flex;
@@ -204,8 +200,8 @@
     .landscape-hero {
       position: relative;
       width: 100%;
-      min-height: 290px;
-      padding: 16px 16px 76px;
+      min-height: 320px;
+      padding: 16px 16px 96px;
       overflow: hidden;
       background: linear-gradient(180deg, #E8F1F4 0%, #F4F5EE 44%, #F7F3EB 72%, #D7E2CB 100%);
     }
@@ -226,14 +222,14 @@
       bottom: -2px;
       left: 0;
       width: 100%;
-      height: 135px;
+      height: 140px;
       pointer-events: none;
       z-index: 2;
     }
 
     .tree-btn {
       position: absolute;
-      bottom: 12px;
+      bottom: 8px;
       background: none;
       border: none;
       cursor: pointer;
@@ -246,15 +242,15 @@
     .tree-btn:active { transform: scale(0.95); }
 
     .tree-jacaranda {
-      left: clamp(-24px, 2vw, 48px);
-      width: clamp(138px, 26vw, 270px);
+      left: clamp(-18px, 2vw, 48px);
+      width: clamp(142px, 27vw, 275px);
       transform-origin: bottom center;
       animation: treeSway 7.8s ease-in-out infinite;
     }
 
     .tree-araguaney {
-      right: clamp(-24px, 2vw, 48px);
-      width: clamp(138px, 26vw, 270px);
+      right: clamp(-18px, 2vw, 48px);
+      width: clamp(142px, 27vw, 275px);
       transform-origin: bottom center;
       animation: treeSway 8.6s ease-in-out -2.4s infinite;
     }
@@ -629,41 +625,107 @@
       <path d="M560 45 Q600 22 650 38 Q695 20 735 46 L545 46 Z" fill="#FFFFFF" opacity="0.62"/>
     </svg>
 
-    <!-- Árbol de Jacaranda (izquierda · Argentina) -->
-    <button type="button" class="tree-btn tree-jacaranda" id="jacarandaTree" title="Toca el Jacaranda">
-      <svg viewBox="0 0 280 310" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M128 300 C130 245 132 200 138 158 C142 130 124 108 102 92" stroke="#685446" stroke-width="15" stroke-linecap="round"/>
-        <path d="M135 182 C164 160 184 140 206 116" stroke="#685446" stroke-width="9" stroke-linecap="round"/>
-        <path d="M128 198 C102 178 82 158 66 138" stroke="#685446" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="88" cy="118" r="54" fill="#8E76BF" opacity="0.9"/>
-        <circle cx="144" cy="88" r="62" fill="#B8A7D8" opacity="0.95"/>
-        <circle cx="198" cy="116" r="50" fill="#9E89C9" opacity="0.92"/>
-        <circle cx="122" cy="140" r="46" fill="#C9BCE3" opacity="0.9"/>
-        <circle cx="170" cy="142" r="40" fill="#7F68B0" opacity="0.86"/>
-        <circle cx="62" cy="146" r="34" fill="#B8A7D8" opacity="0.88"/>
-        <circle cx="130" cy="70" r="9" fill="#E4DCF5"/>
-        <circle cx="178" cy="96" r="8" fill="#E4DCF5"/>
-        <circle cx="96" cy="110" r="7" fill="#E4DCF5"/>
-        <circle cx="152" cy="126" r="7" fill="#E4DCF5"/>
+    <!-- Árbol de Jacaranda plantado en un Mate de Madera (izquierda · Argentina) -->
+    <button type="button" class="tree-btn tree-jacaranda" id="jacarandaTree" title="Toca el Jacaranda en su mate">
+      <svg viewBox="0 0 280 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="woodMate" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#7B4B2A"/>
+            <stop offset="45%" stop-color="#A66B3E"/>
+            <stop offset="100%" stop-color="#61371C"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Tronco saliendo desde el mate -->
+        <path d="M132 276 C133 232 135 192 140 156 C144 128 124 106 102 90" stroke="#685446" stroke-width="14" stroke-linecap="round"/>
+        <path d="M136 180 C164 158 184 138 206 114" stroke="#685446" stroke-width="9" stroke-linecap="round"/>
+        <path d="M130 196 C104 176 84 156 68 136" stroke="#685446" stroke-width="8" stroke-linecap="round"/>
+
+        <!-- Copa de Jacaranda -->
+        <circle cx="88" cy="116" r="54" fill="#8E76BF" opacity="0.9"/>
+        <circle cx="144" cy="86" r="62" fill="#B8A7D8" opacity="0.95"/>
+        <circle cx="198" cy="114" r="50" fill="#9E89C9" opacity="0.92"/>
+        <circle cx="122" cy="138" r="46" fill="#C9BCE3" opacity="0.9"/>
+        <circle cx="170" cy="140" r="40" fill="#7F68B0" opacity="0.86"/>
+        <circle cx="62" cy="144" r="34" fill="#B8A7D8" opacity="0.88"/>
+        <circle cx="130" cy="68" r="9" fill="#E4DCF5"/>
+        <circle cx="178" cy="94" r="8" fill="#E4DCF5"/>
+        <circle cx="96" cy="108" r="7" fill="#E4DCF5"/>
+        <circle cx="152" cy="124" r="7" fill="#E4DCF5"/>
+
+        <!-- Sombra del mate -->
+        <ellipse cx="136" cy="356" rx="44" ry="8" fill="#465C41" opacity="0.28"/>
+
+        <!-- Bombilla plateada saliendo en diagonal -->
+        <path d="M148 274 L194 222" stroke="#D2D7DC" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M190 226 L199 216" stroke="#AEB6BF" stroke-width="6.5" stroke-linecap="round"/>
+
+        <!-- Yerba mate en la boca -->
+        <ellipse cx="136" cy="274" rx="34" ry="10" fill="#5D7D43"/>
+        <ellipse cx="126" cy="273" rx="14" ry="5" fill="#719453"/>
+
+        <!-- Cuerpo del Mate de madera -->
+        <path d="M98 278 C86 304 92 338 112 352 C122 357 150 357 160 352 C180 338 186 304 174 278 Z" fill="url(#woodMate)"/>
+        <!-- Vetas sutiles de madera -->
+        <path d="M112 292 C108 312 110 332 118 346" stroke="#593218" stroke-width="1.4" opacity="0.35" fill="none"/>
+        <path d="M156 294 C162 314 160 332 152 346" stroke="#593218" stroke-width="1.4" opacity="0.35" fill="none"/>
+        <!-- Virola metálica del mate -->
+        <ellipse cx="136" cy="278" rx="38" ry="9" fill="none" stroke="#D5C7B2" stroke-width="5"/>
       </svg>
     </button>
 
-    <!-- Árbol de Araguaney (derecha · Venezuela) -->
-    <button type="button" class="tree-btn tree-araguaney" id="araguaneyTree" title="Toca el Araguaney">
-      <svg viewBox="0 0 280 310" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M152 300 C150 245 148 200 142 158 C138 130 156 108 178 92" stroke="#685446" stroke-width="15" stroke-linecap="round"/>
-        <path d="M145 182 C116 160 96 140 74 116" stroke="#685446" stroke-width="9" stroke-linecap="round"/>
-        <path d="M152 198 C178 178 198 158 214 138" stroke="#685446" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="192" cy="118" r="54" fill="#D49A18" opacity="0.92"/>
-        <circle cx="136" cy="88" r="62" fill="#E6B629" opacity="0.96"/>
-        <circle cx="82" cy="116" r="50" fill="#F2C94C" opacity="0.93"/>
-        <circle cx="158" cy="140" r="46" fill="#F5CE42" opacity="0.9"/>
-        <circle cx="110" cy="142" r="40" fill="#C98F14" opacity="0.86"/>
-        <circle cx="218" cy="146" r="34" fill="#E6B629" opacity="0.9"/>
-        <circle cx="150" cy="70" r="9" fill="#FCE694"/>
-        <circle cx="102" cy="96" r="8" fill="#FCE694"/>
-        <circle cx="184" cy="110" r="7" fill="#FCE694"/>
-        <circle cx="128" cy="126" r="7" fill="#FCE694"/>
+    <!-- Árbol de Araguaney plantado sobre Arepa y Tequeño (derecha · Venezuela) -->
+    <button type="button" class="tree-btn tree-araguaney" id="araguaneyTree" title="Toca el Araguaney sobre su arepa y tequeño">
+      <svg viewBox="0 0 280 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="arepaGrad" cx="42%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#F7DF9C"/>
+            <stop offset="65%" stop-color="#E7BA61"/>
+            <stop offset="100%" stop-color="#C48B36"/>
+          </radialGradient>
+          <linearGradient id="tequenoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F2C872"/>
+            <stop offset="100%" stop-color="#C9872C"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Tronco saliendo desde la arepa -->
+        <path d="M144 300 C145 248 144 200 140 156 C136 128 156 106 178 90" stroke="#685446" stroke-width="14" stroke-linecap="round"/>
+        <path d="M144 180 C116 158 96 138 74 114" stroke="#685446" stroke-width="9" stroke-linecap="round"/>
+        <path d="M150 196 C176 176 196 156 212 136" stroke="#685446" stroke-width="8" stroke-linecap="round"/>
+
+        <!-- Copa de Araguaney -->
+        <circle cx="192" cy="116" r="54" fill="#D49A18" opacity="0.92"/>
+        <circle cx="136" cy="86" r="62" fill="#E6B629" opacity="0.96"/>
+        <circle cx="82" cy="114" r="50" fill="#F2C94C" opacity="0.93"/>
+        <circle cx="158" cy="138" r="46" fill="#F5CE42" opacity="0.9"/>
+        <circle cx="110" cy="140" r="40" fill="#C98F14" opacity="0.86"/>
+        <circle cx="218" cy="144" r="34" fill="#E6B629" opacity="0.9"/>
+        <circle cx="150" cy="68" r="9" fill="#FCE694"/>
+        <circle cx="102" cy="94" r="8" fill="#FCE694"/>
+        <circle cx="184" cy="108" r="7" fill="#FCE694"/>
+        <circle cx="128" cy="124" r="7" fill="#FCE694"/>
+
+        <!-- Sombra debajo de la arepa y el tequeño -->
+        <ellipse cx="144" cy="354" rx="68" ry="10" fill="#465C41" opacity="0.28"/>
+
+        <!-- Arepa dorada (base principal) -->
+        <ellipse cx="140" cy="328" rx="54" ry="26" fill="url(#arepaGrad)" stroke="#B87E2A" stroke-width="1.8"/>
+        <!-- Tostaditos del budare -->
+        <ellipse cx="114" cy="322" rx="10" ry="5" fill="#B57224" opacity="0.55" transform="rotate(-12 114 322)"/>
+        <ellipse cx="164" cy="324" rx="11" ry="5.5" fill="#B57224" opacity="0.5" transform="rotate(10 164 324)"/>
+        <ellipse cx="136" cy="340" rx="12" ry="4.5" fill="#B57224" opacity="0.45"/>
+        <!-- Detalle sutil de queso blanco asomando en el borde de la arepa -->
+        <path d="M98 336 Q124 345 152 342" stroke="#FFFDF5" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+
+        <!-- Tequeño dorado recostado a la derecha -->
+        <g transform="translate(178, 326) rotate(24)">
+          <rect x="-12" y="-32" width="24" height="62" rx="10" fill="url(#tequenoGrad)" stroke="#A8691F" stroke-width="1.5"/>
+          <!-- Bandas diagonales de masa envuelta -->
+          <path d="M-11 -18 L11 -10 M-11 -4 L11 4 M-11 10 L11 18" stroke="#9C5D18" stroke-width="1.8" opacity="0.55" stroke-linecap="round"/>
+          <!-- Puntita de queso derretido -->
+          <circle cx="0" cy="-31" r="4.5" fill="#FFFDF5"/>
+        </g>
       </svg>
     </button>
 
@@ -699,4 +761,397 @@
             <ellipse cx="4.5" cy="0" rx="3.5" ry="2"/>
           </g>
           <line x1="221" y1="145" x2="235" y2="145" stroke="#2F5D50" stroke-width="1.2"/>
-          <text x="90" y="144" fill="#2F5
+          <text x="90" y="144" fill="#2F5D50" font-family="'Cormorant Garamond', Georgia, serif" font-size="78" font-weight="600">Z</text>
+          <text x="131" y="164" fill="#2F5D50" font-family="'Cormorant Garamond', Georgia, serif" font-size="78" font-weight="600">J</text>
+          <path d="M98 138C115 123 135 128 148 144C156 153 166 152 174 143" fill="none" stroke="#2F5D50" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M123 128C123 120 128 115 135 115C134 122 129 127 123 128Z" fill="#2F5D50"/>
+          <path d="M135 132C138 124 144 121 150 122C147 128 141 132 135 132Z" fill="#2F5D50"/>
+          <path d="M127 131C124 137 119 140 113 139C116 134 121 131 127 131Z" fill="#2F5D50"/>
+        </svg>
+      </div>
+      <p class="subtitle">Entre el Jacaranda y el Araguaney, nuestro jardín en flores</p>
+    </header>
+
+    <svg class="hero-hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,95 Q340,25 720,85 T1440,70 L1440,160 L0,160 Z" fill="#C4D3B4" opacity="0.72"/>
+      <path d="M0,115 Q290,55 680,105 Q1080,150 1440,85 L1440,160 L0,160 Z" fill="#CDD9BE"/>
+    </svg>
+  </section>
+
+  <!-- SECCIÓN PRADERA -->
+  <section class="meadow-section">
+    <svg class="stone-pathway-bg" viewBox="0 0 500 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <path d="M250,0 C285,90 295,160 235,260 C175,360 180,470 250,590 C315,700 285,810 235,900"
+            fill="none" stroke="#C5B69B" stroke-width="86" stroke-linecap="round" opacity="0.45"/>
+      <ellipse cx="255" cy="24" rx="22" ry="9" fill="#F2E7D3" stroke="#C7A56A" stroke-width="1.5"/>
+      <ellipse cx="268" cy="54" rx="26" ry="11" fill="#EADBC2" stroke="#C7A56A" stroke-width="1.5"/>
+      <ellipse cx="272" cy="92" rx="30" ry="13" fill="#F4EAD7" stroke="#C7A56A" stroke-width="1.6"/>
+      <ellipse cx="264" cy="136" rx="34" ry="15" fill="#E9D9BE" stroke="#C7A56A" stroke-width="1.6"/>
+      <ellipse cx="246" cy="186" rx="38" ry="17" fill="#F5ECDC" stroke="#C7A56A" stroke-width="1.8"/>
+      <ellipse cx="222" cy="244" rx="42" ry="19" fill="#EADBC2" stroke="#C7A56A" stroke-width="1.8"/>
+      <ellipse cx="204" cy="308" rx="46" ry="21" fill="#F4EAD7" stroke="#C7A56A" stroke-width="2"/>
+      <ellipse cx="200" cy="378" rx="50" ry="23" fill="#E9D9BE" stroke="#C7A56A" stroke-width="2"/>
+      <ellipse cx="212" cy="454" rx="54" ry="25" fill="#F5ECDC" stroke="#C7A56A" stroke-width="2"/>
+      <ellipse cx="236" cy="536" rx="58" ry="27" fill="#EADBC2" stroke="#C7A56A" stroke-width="2.2"/>
+      <ellipse cx="262" cy="626" rx="62" ry="29" fill="#F4EAD7" stroke="#C7A56A" stroke-width="2.2"/>
+      <ellipse cx="272" cy="724" rx="66" ry="31" fill="#E9D9BE" stroke="#C7A56A" stroke-width="2.2"/>
+      <ellipse cx="254" cy="830" rx="70" ry="33" fill="#F5ECDC" stroke="#C7A56A" stroke-width="2.4"/>
+    </svg>
+
+    <div class="interactive-bar">
+      <p class="tree-hint">Toca los árboles para soltar pétalos · Toca una flor para ampliar</p>
+      <a href="index.html" class="btn-action">+ Plantar una foto</a>
+    </div>
+
+    <main class="meadow-wrapper">
+      <div class="empty-state" id="emptyState">
+        <h2>Preparando el jardín...</h2>
+        <p>Cada foto que compartan los invitados florecerá aquí en vivo.</p>
+      </div>
+
+      <section class="garden-bed" id="gardenBed" aria-label="Álbum de flores con fotos de la boda"></section>
+
+      <div class="load-more-wrap" id="loadMoreWrap">
+        <button type="button" class="btn-action secondary" id="loadMoreBtn" style="width:auto; padding:9px 20px;">Ver más flores del jardín</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button type="button" class="lightbox-close" id="closeLightbox" aria-label="Cerrar">×</button>
+    <div class="lightbox-stage">
+      <button type="button" class="nav-btn nav-prev" id="prevPhoto" aria-label="Foto anterior">‹</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="Recuerdo de la boda" />
+      <button type="button" class="nav-btn nav-next" id="nextPhoto" aria-label="Foto siguiente">›</button>
+    </div>
+    <div class="lightbox-caption">
+      <div class="lightbox-guest" id="lightboxGuest"></div>
+      <div class="lightbox-meta" id="lightboxMeta"></div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxxSH5NyQ-53dLxGP-kgc_prDqKZ_MztZSoQxcGno49xzNQycY_zInrvoviMOdf5u9hhA/exec';
+
+    const menuToggle = document.getElementById('menuToggle');
+    const menuDropdown = document.getElementById('menuDropdown');
+    const gardenBed = document.getElementById('gardenBed');
+    const emptyState = document.getElementById('emptyState');
+    const flowerCounter = document.getElementById('flowerCounter');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const loadMoreWrap = document.getElementById('loadMoreWrap');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const guestSearch = document.getElementById('guestSearch');
+    const petalsLayer = document.getElementById('petalsLayer');
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxGuest = document.getElementById('lightboxGuest');
+    const lightboxMeta = document.getElementById('lightboxMeta');
+    const closeLightboxBtn = document.getElementById('closeLightbox');
+    const prevPhotoBtn = document.getElementById('prevPhoto');
+    const nextPhotoBtn = document.getElementById('nextPhoto');
+
+    let allPhotos = [];
+    let filteredPhotos = [];
+    let searchQuery = '';
+    let visibleLimit = 36;
+    let currentIndex = 0;
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = menuDropdown.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!menuDropdown.contains(e.target) && !menuToggle.contains(e.target)) {
+        menuDropdown.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    const FLAG_ARGENTINA = `
+      <svg viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+        <rect width="30" height="20" rx="2.5" fill="#74ACDF"/>
+        <rect y="6.66" width="30" height="6.66" fill="#FFFFFF"/>
+        <circle cx="15" cy="10" r="2.1" fill="#F6B40E"/>
+      </svg>`;
+
+    const FLAG_VENEZUELA = `
+      <svg viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+        <rect width="30" height="20" rx="2.5" fill="#FFCC00"/>
+        <rect y="6.66" width="30" height="6.66" fill="#00247D"/>
+        <rect y="13.32" width="30" height="6.68" fill="#CF142B"/>
+        <path d="M10.5 11.2 Q15 7.8 19.5 11.2" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-dasharray="1.2 1.4" stroke-linecap="round"/>
+      </svg>`;
+
+    function spawnTreeEffect(colors, side, flagSvg) {
+      for (let i = 0; i < 18; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'falling-petal';
+        const size = 8 + Math.random() * 8;
+        const startX = side === 'left' ? Math.random() * 45 : 55 + Math.random() * 45;
+        const duration = 3.2 + Math.random() * 2.8;
+        const drift = (Math.random() - 0.5) * 140;
+        const spin = (Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 360);
+
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 0.72}px`;
+        petal.style.left = `${startX}vw`;
+        petal.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        petal.style.animationDuration = `${duration}s`;
+        petal.style.setProperty('--drift', `${drift}px`);
+        petal.style.setProperty('--spin', `${spin}deg`);
+        petalsLayer.appendChild(petal);
+        setTimeout(() => petal.remove(), duration * 1000);
+      }
+
+      for (let j = 0; j < 3; j++) {
+        const flag = document.createElement('div');
+        flag.className = 'falling-flag';
+        flag.innerHTML = flagSvg;
+        const startX = side === 'left' ? 6 + Math.random() * 32 : 62 + Math.random() * 32;
+        const duration = 3.8 + Math.random() * 2.0;
+        const delay = j * 0.35;
+        const drift = (Math.random() - 0.5) * 110;
+        const spin = (Math.random() > 0.5 ? 1 : -1) * (120 + Math.random() * 180);
+
+        flag.style.left = `${startX}vw`;
+        flag.style.animationDuration = `${duration}s`;
+        flag.style.animationDelay = `${delay}s`;
+        flag.style.setProperty('--drift', `${drift}px`);
+        flag.style.setProperty('--spin', `${spin}deg`);
+        petalsLayer.appendChild(flag);
+        setTimeout(() => flag.remove(), (duration + delay) * 1000);
+      }
+    }
+
+    document.getElementById('jacarandaTree').addEventListener('click', () => {
+      spawnTreeEffect(['#B8A7D8', '#9E89C9', '#C9BCE3', '#8870BA'], 'left', FLAG_ARGENTINA);
+    });
+
+    document.getElementById('araguaneyTree').addEventListener('click', () => {
+      spawnTreeEffect(['#E6B629', '#F5CE42', '#F2C94C', '#D49A18'], 'right', FLAG_VENEZUELA);
+    });
+
+    function hashFromId(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) - hash) + str.charCodeAt(i);
+        hash |= 0;
+      }
+      return Math.abs(hash);
+    }
+
+    function createPetalsSVG(flowerType, uniqueId) {
+      const configs = [
+        { count: 16, outerColor1: '#F3C94B', outerColor2: '#D99E1E', innerColor1: '#E6B629', innerColor2: '#C78A16', petalRx: 11, petalRy: 36, innerRx: 9, innerRy: 31, ringColor: '#4A2C18' },
+        { count: 14, outerColor1: '#FFFFFF', outerColor2: '#ECE4D3', innerColor1: '#FAF7F0', innerColor2: '#E5DAC6', petalRx: 11.5, petalRy: 35, innerRx: 9.5, innerRy: 30, ringColor: '#E6B629' },
+        { count: 10, outerColor1: '#E7C8D9', outerColor2: '#C796B1', innerColor1: '#D8B2C7', innerColor2: '#B884A1', petalRx: 17, petalRy: 35, innerRx: 13, innerRy: 29, ringColor: '#C7A56A' },
+        { count: 12, outerColor1: '#CFC1E8', outerColor2: '#9E8BC4', innerColor1: '#B8A7D8', innerColor2: '#8B76B3', petalRx: 13.5, petalRy: 35, innerRx: 10.5, innerRy: 29, ringColor: '#C7A56A' }
+      ];
+      const cfg = configs[flowerType % configs.length];
+      let outerPetals = '', innerPetals = '';
+      for (let i = 0; i < cfg.count; i++) {
+        const angle = (360 / cfg.count) * i;
+        const innerAngle = angle + (180 / cfg.count);
+        outerPetals += `<ellipse cx="100" cy="42" rx="${cfg.petalRx}" ry="${cfg.petalRy}" fill="url(#gOut_${uniqueId})" transform="rotate(${angle} 100 100)" />`;
+        innerPetals += `<ellipse cx="100" cy="48" rx="${cfg.innerRx}" ry="${cfg.innerRy}" fill="url(#gIn_${uniqueId})" transform="rotate(${innerAngle} 100 100)" opacity="0.92" />`;
+      }
+      return `
+        <svg class="petals-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="gOut_${uniqueId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${cfg.outerColor1}"/>
+              <stop offset="100%" stop-color="${cfg.outerColor2}"/>
+            </linearGradient>
+            <linearGradient id="gIn_${uniqueId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${cfg.innerColor1}"/>
+              <stop offset="100%" stop-color="${cfg.innerColor2}"/>
+            </linearGradient>
+          </defs>
+          <g>${outerPetals}</g>
+          <g>${innerPetals}</g>
+          <circle cx="100" cy="100" r="61" fill="${cfg.ringColor}" opacity="0.9"/>
+        </svg>
+      `;
+    }
+
+    function createStemSVG(seed) {
+      const curve = (seed % 2 === 0) ? 34 : 46;
+      const flipLeaf = (seed % 3 === 0);
+      return `
+        <svg viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M40 0 Q ${curve} 45 40 90" stroke="#657A5E" stroke-width="3.2" stroke-linecap="round"/>
+          ${flipLeaf
+            ? `<path d="M39 38 C 20 34 10 22 14 14 C 24 16 34 26 39 38 Z" fill="#8FA37E"/>
+               <path d="M40 58 C 58 52 68 42 64 34 C 54 36 45 46 40 58 Z" fill="#778E68"/>`
+            : `<path d="M40 34 C 58 28 68 18 64 10 C 54 12 45 22 40 34 Z" fill="#8FA37E"/>
+               <path d="M39 56 C 20 52 10 40 14 32 C 24 34 34 44 39 56 Z" fill="#778E68"/>`
+          }
+        </svg>
+      `;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text || 'Invitado';
+      return div.innerHTML;
+    }
+
+    function createFlowerElement(photo) {
+      const seed = hashFromId(photo.id);
+      const flowerType = seed % 4;
+      const stemHeight = 46 + (seed % 38);
+      const stemOffset = (seed % 4) * 8;
+      const swayDuration = (4.2 + ((seed % 30) / 10)).toFixed(1);
+      const swayDelay = -((seed % 50) / 10).toFixed(1);
+      const swayAngle = (1.6 + ((seed % 18) / 10)).toFixed(1);
+
+      const article = document.createElement('article');
+      article.className = 'flower-plant bloom-in';
+      article.style.setProperty('--stem-height', `${stemHeight}px`);
+      article.style.setProperty('--stem-offset', `${stemOffset}px`);
+      article.style.setProperty('--sway-duration', `${swayDuration}s`);
+      article.style.setProperty('--sway-delay', `${swayDelay}s`);
+      article.style.setProperty('--sway-angle', `${swayAngle}deg`);
+
+      const safeId = photo.id.replace(/[^a-zA-Z0-9]/g, '').slice(0, 12);
+
+      article.innerHTML = `
+        <div class="flower-head">
+          ${createPetalsSVG(flowerType, safeId)}
+          <div class="photo-core">
+            <img src="${photo.thumb}" alt="Foto compartida por ${escapeHtml(photo.guest)}" loading="lazy" />
+          </div>
+        </div>
+        <div class="stem-wrapper">${createStemSVG(seed)}</div>
+        <div class="guest-tag">${escapeHtml(photo.guest)}</div>
+      `;
+
+      article.addEventListener('click', () => openLightbox(photo.id));
+      return article;
+    }
+
+    function applyFiltersAndRender() {
+      filteredPhotos = allPhotos.filter((p) => {
+        return !searchQuery || (p.guest || '').toLowerCase().includes(searchQuery);
+      });
+
+      const total = allPhotos.length;
+      flowerCounter.textContent = `${total} ${total === 1 ? 'flor' : 'flores'} en nuestro jardín`;
+
+      if (filteredPhotos.length === 0) {
+        gardenBed.innerHTML = '';
+        loadMoreWrap.style.display = 'none';
+        emptyState.style.display = 'block';
+        emptyState.innerHTML = total === 0
+          ? `<h2>El jardín espera su primera flor</h2><p>Toca <strong>+ Plantar una foto</strong> para sembrar el primer recuerdo.</p>`
+          : `<h2>No encontramos flores con ese nombre</h2><p>Prueba borrar la búsqueda para ver todo el jardín.</p>`;
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      gardenBed.innerHTML = '';
+      filteredPhotos.slice(0, visibleLimit).forEach((photo) => {
+        gardenBed.appendChild(createFlowerElement(photo));
+      });
+      loadMoreWrap.style.display = filteredPhotos.length > visibleLimit ? 'block' : 'none';
+    }
+
+    async function fetchGarden(isAuto = false) {
+      if (isAuto && (document.hidden || lightbox.classList.contains('open'))) return;
+      if (!isAuto) {
+        refreshBtn.textContent = 'Actualizando...';
+        refreshBtn.disabled = true;
+      }
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        if (data.publicEnabled && Array.isArray(data.photos)) {
+          allPhotos = data.photos;
+          applyFiltersAndRender();
+        }
+      } catch (err) {
+        console.error(err);
+      } finally {
+        refreshBtn.textContent = '↻ Actualizar jardín';
+        refreshBtn.disabled = false;
+      }
+    }
+
+    guestSearch.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      visibleLimit = 36;
+      applyFiltersAndRender();
+    });
+
+    loadMoreBtn.addEventListener('click', () => {
+      visibleLimit += 30;
+      applyFiltersAndRender();
+    });
+
+    refreshBtn.addEventListener('click', () => fetchGarden(false));
+
+    function openLightbox(photoId) {
+      const idx = filteredPhotos.findIndex(p => p.id === photoId);
+      if (idx === -1) return;
+      currentIndex = idx;
+      updateLightboxView();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateLightboxView() {
+      const photo = filteredPhotos[currentIndex];
+      if (!photo) return;
+      lightboxImg.src = photo.full;
+      lightboxGuest.textContent = `Compartida por ${photo.guest}`;
+      const date = new Date(photo.createdAt);
+      const timeStr = date.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+      lightboxMeta.textContent = `Flor ${currentIndex + 1} de ${filteredPhotos.length} · ${timeStr} hs`;
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function showNext() {
+      if (!filteredPhotos.length) return;
+      currentIndex = (currentIndex + 1) % filteredPhotos.length;
+      updateLightboxView();
+    }
+
+    function showPrev() {
+      if (!filteredPhotos.length) return;
+      currentIndex = (currentIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+      updateLightboxView();
+    }
+
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    nextPhotoBtn.addEventListener('click', showNext);
+    prevPhotoBtn.addEventListener('click', showPrev);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') showNext();
+      if (e.key === 'ArrowLeft') showPrev();
+    });
+
+    let touchStartX = 0;
+    lightbox.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) diff < 0 ? showNext() : showPrev();
+    }, { passive: true });
+
+    fetchGarden(false);
+    setInterval(() => fetchGarden(true), 45000 + Math.floor(Math.random() * 10000));
+  </script>
+</body>
+</html>
